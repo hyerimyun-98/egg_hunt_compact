@@ -1,7 +1,7 @@
 {
-  "name": "EGG HUNT: 무지개 문 너머",
-  "short_name": "EGG HUNT",
-  "description": "곳곳에 숨은 알을 찾아라",
+  "name": "EGG HUNT compact",
+  "short_name": "EGG compact",
+  "description": "레트로 아스키 감성의 이스터에그 찾기 게임",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
@@ -10,21 +10,8 @@
   "background_color": "#05070d",
   "theme_color": "#05070d",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
