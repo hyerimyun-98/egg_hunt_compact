@@ -137,7 +137,7 @@
   #hintAsk p{font-size:12px;line-height:1.55;margin:0 0 12px}
   #hintAsk .row button{padding:8px 0;font-size:13px}
   #btnHint .hth{font-size:.78em;opacity:.75;font-weight:500}
-  body.tut #btnHint, body.tut #btnDex{display:none}
+  body.tut #btnHint, body.tut #btnDex, body.tut #btnMap{display:none}
   #tutSkip{display:none;position:fixed;right:calc(12px + var(--sar, 0px));bottom:calc(14px + var(--sab, 0px));z-index:16;background:rgba(10,12,30,.85);color:#c8c8f0;border:1px solid #3a3a6a;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px}
   body.tut:not(.titling) #tutSkip{display:block}
   #story{position:fixed;inset:0;z-index:60;background:#05060d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s}
@@ -493,7 +493,6 @@
     <div class="lifeR">
     <h1>EGG HUNT</h1>
     <div class="tag">// find_all_the_eggs()</div>
-    <button type="button" id="sndHint" class="sndHint">🔈 톡 눌러서 소리 켜기</button>
     <label for="nick">닉네임</label>
     <input id="nick" type="text" maxlength="12" autocomplete="off">
     <div class="btnRow"><button id="start" type="button"><span class="blinky">▶</span> PRESS START</button><button id="btnDeco" type="button">🏠 에그 헌터의 방</button></div>
@@ -15622,10 +15621,12 @@ const GINFO = {
   chain: { e: "🎈", e2: "🪿", n: "이어지는 미션", d: "어떤 에그는 순서가 있어요. 앞의 동작을 하면 새로운 게 나타나요. 막히면 힌트가 지금 할 단계를 알려 줘요.", fx: "① → ②" },
 };
 let GQ = [];
+// 튜토리얼에서 배운 동작(쓸기 · 동그라미)과 닮은 것은 따로 안내하지 않아요
+const GTAUGHT = new Set(["swipeH", "fling"]);
 function gIntro(id){
   if (!GSET[id] || M.tut || M.hard) return;
   let seen = []; try { seen = JSON.parse(localStorage.getItem(LS("gseen")) || "[]"); } catch (_){}
-  const nw = GSET[id].filter(k => !seen.includes(k) && GINFO[k]); if (!nw.length) return;
+  const nw = GSET[id].filter(k => !seen.includes(k) && GINFO[k] && !GTAUGHT.has(k)); if (!nw.length) return;
   localStorage.setItem(LS("gseen"), JSON.stringify(seen.concat(nw)));
   GQ = GQ.concat(nw); setTimeout(gNext, 1400);
 }
