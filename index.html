@@ -2444,7 +2444,7 @@ const LAB = (() => {
       { id: "frog",   icon: "🐸", name: "개구리 졸업",     desc: "어항을 톡톡 두 번, 다 자란 개구리가 폴짝" },
       { id: "dawn",   icon: "🌅", name: "별 관측 끝",      desc: "창문 블라인드를 위로 올리니 아침 해가 떠요" },
       { id: "prof",   icon: "👩‍🏫", name: "선생님 순찰",   desc: "과학준비실 문을 똑똑똑 두드리고, 선생님이 빼꼼하면 톡" },
-      { id: "pend",   icon: "⏱", name: "흔들흔들 진자",   desc: "진자를 옆으로 밀었더니 똑딱똑딱 흔들려요" },
+      { id: "pend",   icon: "⏱", name: "흔들흔들 진자",   desc: "진자를 오른쪽으로 밀었더니 똑딱똑딱 흔들려요" },
     ],
     holds: { [O.LAMP]: 1.0 },
     drags: { [O.MAGNET]: true },
@@ -4355,7 +4355,7 @@ const LIBRARY = (() => {
     spinTarget(){ return t < S.globe ? 8 : 0.3; },
     spinK(){ return t < S.globe ? 3 : 1; },
     fling(){ S.globe = t + 4; if (!S.globeFound){ S.globeFound = true; findEgg("globe", L.globeX / cw, L.globeY / ch); } },
-    swipe(dir, own){ if (own === O.REDBOOK && !S.secret){ S.secret = t; findEgg("secret", L.red, L.redShelf); tone(110, 0, 1.2, .04, "sawtooth"); } },
+    swipe(dir, own){ if (dir === "down" && own === O.REDBOOK && !S.secret){ S.secret = t; findEgg("secret", L.red, L.redShelf); tone(110, 0, 1.2, .04, "sawtooth"); } },
     shake(){ if (!S.pages){ S.pages = t; findEgg("pages"); } for (let i = 0; i < 30; i++) parts.push({ x: rand(2, cols - 2), y: rand(L.shTop, L.shBot), vx: rand(-6, 6), vy: rand(-4, 1), life: 0, max: 2, ch: "=", col: "#f4f0e0", g: 3 }); tone(800, 0, .3, .01, "sawtooth"); },
     circle(c, r){ const w = L.win; if (!S.heart && c > w.c - 2 && c < w.c + w.w + 2 && r > w.top - 2 && r < w.top + w.h + 2){ S.heart = true; findEgg("heart", w.c + w.w / 2, w.top + w.h / 2); melody([659, 784, 988], 0.15, "sine", 0.03); } },
     dtap(own){ if (own === O.STU && !S.wake){ S.wake = t; findEgg("wake", L.stu + 3, L.desk.r - 2); tone(1200, 0, .08, .03); } },
@@ -4467,7 +4467,7 @@ const CEREMONY = (() => {
       { id: "geese",  icon: "🪿", name: "거위도 졸업",   desc: "가만히 있으니 학사모 쓴 거위들이 지나가요" },
       { id: "confetti",icon: "🎉", name: "축하 폭죽",    desc: "화면을 흔들어 폭죽을 터뜨렸어요" },
       { id: "spin",   icon: "🌀", name: "포토존 학사모", desc: "포토존의 커다란 학사모를 세게 돌렸어요" },
-      { id: "shake",  icon: "🤝", name: "교장 선생님과 악수", desc: "졸업장을 펼친 뒤 교장 선생님께 인사했어요" },
+      { id: "shake",  icon: "🤝", name: "교장 선생님과 악수", desc: "졸업장에 동그라미를 그린 뒤 교장 선생님께 인사했어요" },
     ],
     holds: { [O.MIC]: 1.3 },
     drags: { [O.BOUQ]: true },
@@ -5621,7 +5621,7 @@ const CATHEDRAL = (() => {
       { id: "choir",  icon: "🎶", name: "성가대",         desc: "성가대석에 동그라미를 그려 노래를" },
       { id: "coin",   icon: "🪙", name: "헌금",           desc: "동전을 끌어다 헌금함에 넣었어요" },
       { id: "dust",   icon: "✨", name: "천장의 먼지",    desc: "화면을 흔드니 높은 천장에서 빛 먼지가" },
-      { id: "door",   icon: "❄️", name: "열린 정문",      desc: "정문을 옆으로 밀어 밖의 눈 오는 밤을" },
+      { id: "door",   icon: "❄️", name: "열린 정문",      desc: "정문을 오른쪽으로 밀어 밖의 눈 오는 밤을" },
     ],
     holds: { [O.ORGAN]: 1.5 },
     drags: { [O.COIN]: true },
@@ -6108,7 +6108,7 @@ const STUDIO = (() => {
       { id: "still",   icon: "🪑", name: "움직이지 마세요",    desc: "의자를 꾹 누르고 가만히… 하나, 둘, 셋, 찰칵" },
       { id: "wink",    icon: "😉", name: "윙크하는 사진",      desc: "액자 속 사진을 톡톡 두 번, 사진이 윙크했어요" },
       { id: "develop", icon: "🖼", name: "떠오르는 사진",      desc: "빈 인화지를 끌어다 현상 트레이에 담갔어요" },
-      { id: "dark",    icon: "🚪", name: "암실 엿보기",        desc: "암실 문을 옆으로 밀었더니 사진이 주렁주렁" },
+      { id: "dark",    icon: "🚪", name: "암실 엿보기",        desc: "암실 문을 오른쪽으로 밀었더니 사진이 주렁주렁" },
       { id: "bell",    icon: "🛎", name: "사진사 아저씨",      desc: "카운터 종을 띵띵띵 세 번, 사진사가 나왔어요" },
       { id: "reel",    icon: "🎞", name: "필름 감기",          desc: "화면을 세게 돌려 필름을 끝까지 감았어요" },
       { id: "blur",    icon: "🌫", name: "흔들린 사진",        desc: "화면을 흔들었더니 모든 게 두 겹으로" },
@@ -6436,7 +6436,7 @@ const SAKURA = (() => {
     id: "sakura", name: "벚꽃 기찻길", icon: "🌸", greet: "NEXT STOP: SPRING",
     bg: "linear-gradient(180deg, #0c0a20 0%, #1e1638 50%, #3a1e3a 82%, #120c16 100%)",
     eggs: [
-      { id: "depart",  icon: "🚃", name: "기차 출발",       desc: "꼬마 기차를 옆으로 밀었더니 칙칙폭폭 출발" },
+      { id: "depart",  icon: "🚃", name: "기차 출발",       desc: "꼬마 기차를 오른쪽으로 밀었더니 칙칙폭폭 출발" },
       { id: "whistle", icon: "📯", name: "기적 소리",       desc: "기차를 꾹 눌렀더니 뿌우— 기적이 울려요" },
       { id: "storm",   icon: "🌸", name: "벚꽃비",          desc: "화면을 흔들었더니 벚꽃잎이 쏟아져요" },
       { id: "cross",   icon: "🚧", name: "땡땡땡 건널목",   desc: "건널목 차단기를 톡톡, 차단기가 내려와요" },
@@ -6445,7 +6445,7 @@ const SAKURA = (() => {
       { id: "lamp",    icon: "🏮", name: "깜빡이는 가로등", desc: "가로등을 톡, 불빛이 깜빡 켜졌어요" },
       { id: "petal",   icon: "💮", name: "별 꽃잎",         desc: "땅에 내려앉은 반짝이는 꽃잎을 톡" },
       { id: "clock",   icon: "🕛", name: "막차 시간",       desc: "역 시계를 꾹 눌렀더니 바늘이 빙글빙글" },
-      { id: "sign",    icon: "🪧", name: "다음 역은",       desc: "역 이름판을 옆으로 넘기니 다음 역이 바뀌어요" },
+      { id: "sign",    icon: "🪧", name: "다음 역은",       desc: "역 이름판을 왼쪽으로 넘기니 다음 역이 바뀌어요" },
     ],
     holds: { [O.TRAIN]: 1.4, [O.CLOCK]: 1.0 },
     drags: {},
@@ -6571,7 +6571,7 @@ const LIVING = (() => {
       { id: "belly",    icon: "🐶", name: "배 보여주는 강아지", desc: "강아지를 쓰담쓰담 했더니 배를 보여줬어요" },
       { id: "fetch",    icon: "🎾", name: "물어 와!",         desc: "공을 강아지한테 던져 줬더니 신나서 물어 왔어요" },
       { id: "cuckoo",   icon: "🐦", name: "뻐꾸기 시계",      desc: "벽시계를 꾹 눌렀더니 뻐꾸기가 뻐꾹!" },
-      { id: "moon",     icon: "🌕", name: "커튼 너머 보름달", desc: "커튼을 옆으로 젖혔더니 커다란 보름달이" },
+      { id: "moon",     icon: "🌕", name: "커튼 너머 보름달", desc: "커튼을 오른쪽으로 젖혔더니 커다란 보름달이" },
       { id: "fish",     icon: "🐠", name: "인사하는 금붕어",   desc: "어항을 톡톡 두 번 두드렸더니 금붕어가 다가왔어요" },
       { id: "glow",     icon: "⭐", name: "천장의 야광별",     desc: "스탠드를 끄고 가만히 있었더니 천장에 야광별이" },
       { id: "robot",    icon: "🤖", name: "청소 시작!",       desc: "로봇청소기 둘레에 동그라미를 그렸더니 빙글빙글 청소를" },
@@ -6744,13 +6744,13 @@ const BEDROOM = (() => {
       { id: "cat",       icon: "🐈", name: "이불 속 고양이",   desc: "이불을 아래로 걷었더니 고양이가 쿨쿨" },
       { id: "feather",   icon: "🪶", name: "베개 싸움",       desc: "베개를 톡톡 두 번 두드렸더니 깃털이 펄펄" },
       { id: "alarm",     icon: "⏰", name: "5분만 더…",       desc: "울리는 알람시계를 꾹 눌러 껐어요" },
-      { id: "closet",    icon: "🚪", name: "숨바꼭질",        desc: "옷장 문을 옆으로 열었더니 동생이 숨어 있었어요" },
+      { id: "closet",    icon: "🚪", name: "숨바꼭질",        desc: "옷장 문을 오른쪽으로 열었더니 동생이 숨어 있었어요" },
       { id: "sock",      icon: "🧦", name: "잃어버린 양말",    desc: "손전등을 침대 밑에 비췄더니 한 짝 양말이" },
       { id: "mirror",    icon: "🪞", name: "거울아 거울아",    desc: "화장대 거울을 똑똑똑 세 번 두드렸어요" },
       { id: "stars",     icon: "🌌", name: "별빛 무드등",      desc: "무드등 둘레에 동그라미, 빙글 돌며 천장에 별이" },
       { id: "sheep",     icon: "🐑", name: "양 한 마리, 두 마리", desc: "가만히 누워 있으니 양들이 울타리를 넘어요" },
       { id: "piggy",     icon: "🐷", name: "짤랑짤랑 저금통",  desc: "돼지 저금통을 흔들었더니 동전 소리가" },
-      { id: "diary",     icon: "📔", name: "비밀 일기",        desc: "일기장을 옆으로 넘겼더니 오늘의 비밀이" },
+      { id: "diary",     icon: "📔", name: "비밀 일기",        desc: "일기장을 왼쪽으로 넘겼더니 오늘의 비밀이" },
     ],
     holds: { [O.ALARM]: 0.9 },
     drags: { [O.TORCH]: true },
@@ -6885,7 +6885,7 @@ const BATH = (() => {
       { id: "flush",   icon: "🌀", name: "쏴아아",          desc: "변기 레버를 눌렀더니 물이 소용돌이치며 쏴아" },
       { id: "bubble",  icon: "🫧", name: "보글보글 거품",    desc: "샴푸를 꾹 짰더니 거품 방울이 둥실둥실" },
       { id: "brush",   icon: "🪥", name: "치카치카",        desc: "칫솔을 좌우로 쓱쓱 흔들었더니 이가 반짝" },
-      { id: "octopus", icon: "🐙", name: "커튼 뒤 문어",     desc: "샤워 커튼을 옆으로 젖혔더니 문어 장난감이" },
+      { id: "octopus", icon: "🐙", name: "커튼 뒤 문어",     desc: "샤워 커튼을 오른쪽으로 젖혔더니 문어 장난감이" },
       { id: "scale",   icon: "⚖️", name: "비밀의 숫자",      desc: "체중계를 톡톡 두 번, 숫자는… 비밀이에요" },
       { id: "drip",    icon: "💧", name: "100번째 물방울",   desc: "가만히 있었더니 똑… 똑… 100번째 물방울이" },
     ],
@@ -7019,7 +7019,7 @@ const KITCHEN = (() => {
     id: "kitchen", name: "고소한 주방", icon: "🍳", greet: "COOKING TIME",
     bg: "linear-gradient(180deg, #3a2a1e 0%, #4a3424 60%, #56402a 72%, #3a2a1e 73%, #2a1e14 100%)",
     eggs: [
-      { id: "cake",    icon: "🍰", name: "냉장고 속 케이크",  desc: "냉장고 문을 옆으로 열었더니 생일 케이크가" },
+      { id: "cake",    icon: "🍰", name: "냉장고 속 케이크",  desc: "냉장고 문을 오른쪽으로 열었더니 생일 케이크가" },
       { id: "fry",     icon: "🍳", name: "치이익 계란 프라이", desc: "계란을 프라이팬에 톡 깨뜨렸더니 치이익" },
       { id: "popcorn", icon: "🍿", name: "땡! 팝콘",          desc: "전자레인지를 꾹 돌렸더니 팝콘이 팡팡" },
       { id: "kettle",  icon: "🫖", name: "삐이익 주전자",     desc: "가스레인지 불을 켰더니 주전자가 삐이익" },
@@ -7201,10 +7201,10 @@ const CAFE = (() => {
       { id: "latte",  icon: "💗", name: "하트 라떼",        desc: "에스프레소를 내린 잔 위에 우유로 빙글 동그라미를 그렸더니 하트가" },
       { id: "buzzer", icon: "📳", name: "지이잉 진동벨",    desc: "가만히 기다렸더니 진동벨이 지이잉! 주문 완료" },
       { id: "sugar",  icon: "🧊", name: "각설탕 퐁당",      desc: "각설탕을 커피잔에 넣었더니 퐁당" },
-      { id: "secret", icon: "📜", name: "숨은 메뉴",        desc: "메뉴판을 옆으로 넘겼더니 비밀 메뉴가" },
+      { id: "secret", icon: "📜", name: "숨은 메뉴",        desc: "메뉴판을 왼쪽으로 넘겼더니 비밀 메뉴가" },
       { id: "cream",  icon: "🍦", name: "크림 산",          desc: "휘핑크림 통을 흔들었더니 크림이 산처럼" },
       { id: "free",   icon: "🎟", name: "공짜 커피",        desc: "쿠폰에 도장을 열 번 꽝꽝, 한 잔이 공짜!" },
-      { id: "bell",   icon: "🔔", name: "딸랑, 어서 오세요", desc: "카페 문을 옆으로 열었더니 종이 딸랑" },
+      { id: "bell",   icon: "🔔", name: "딸랑, 어서 오세요", desc: "카페 문을 오른쪽으로 열었더니 종이 딸랑" },
       { id: "ice",    icon: "🥤", name: "달그락 얼음",      desc: "아이스 컵을 톡톡 두 번 흔들었더니 얼음이 달그락" },
       { id: "jazz",   icon: "🎶", name: "LP 재즈",         desc: "화면을 세게 돌렸더니 턴테이블에서 재즈가" },
     ],
@@ -7231,7 +7231,7 @@ const CAFE = (() => {
     spinTarget(){ return t < S.jazzOn ? 4 : 0.25; },
     spinK(){ return t < S.jazzOn ? 2 : 0.8; },
     fling(){ S.jazzOn = t + 6; if (!S.jazzFound){ S.jazzFound = true; findEgg("jazz", L.recC + 6, L.recR + 2); } melody([392, 466, 523, 587, 622, 587, 523], 0.16, "triangle", 0.025); },
-    swipe(dir, own){ if (own === O.MENU && !S.secret){ S.secret = t; findEgg("secret", L.menuC + 10, L.menuR + 5); for (let k = 0; k < 3; k++) tone(800 + k * 120, k * 0.05, .04, .02, "square"); } },
+    swipe(dir, own){ if (false && own === O.MENU && !S.secret){ S.secret = t; findEgg("secret", L.menuC + 10, L.menuR + 5); for (let k = 0; k < 3; k++) tone(800 + k * 120, k * 0.05, .04, .02, "square"); } },
     swipeH(dir, own){ if (own === O.MENU && !S.secret){ this.swipe("up", own); return true; }
       if (own === O.DOOR && !S.bell){ S.bell = t; findEgg("bell", L.doorC + 6, L.doorR + 6); tone(2637, 0, .5, .03, "sine"); tone(3136, .12, .5, .02, "sine"); return true; } return false; },
     dtap(own){ if (own === O.ICE && !S.ice){ S.ice = t; findEgg("ice", L.iceC + 2, L.tbR - 2); for (let k = 0; k < 6; k++) tone(rand(2500, 4000), k * 0.05, .03, .015, "triangle"); } },
@@ -7351,7 +7351,7 @@ const MART = (() => {
     id: "mart", name: "동네 마트", icon: "🛒", greet: "SALE TODAY",
     bg: "linear-gradient(180deg, #1e2a3a 0%, #24344a 60%, #2a3c54 76%, #1e2838 77%, #141c28 100%)",
     eggs: [
-      { id: "cart",     icon: "🛒", name: "카트 질주",        desc: "카트를 옆으로 쭉 밀었더니 쌩~ 달려가요" },
+      { id: "cart",     icon: "🛒", name: "카트 질주",        desc: "카트를 오른쪽으로 쭉 밀었더니 쌩~ 달려가요" },
       { id: "beep",     icon: "📟", name: "삑!",             desc: "우유를 계산대 스캐너에 대 줬더니 삑!" },
       { id: "sample",   icon: "🥟", name: "하나만 더~",       desc: "시식 접시를 세 번 집었더니 아주머니가 하나 더" },
       { id: "sale",     icon: "📢", name: "타임 세일",        desc: "가만히 있었더니 타임 세일 방송이 시작됐어요" },
@@ -7508,10 +7508,10 @@ const STATIONERY = (() => {
       { id: "sharp",   icon: "✏️", name: "뾰족한 연필",      desc: "연필깎이 손잡이를 빙글 돌렸더니 연필이 뾰족해졌어요" },
       { id: "erase",   icon: "🧽", name: "숨은 그림",        desc: "지우개를 끌어다 낙서를 박박 문질렀더니 숨은 그림이" },
       { id: "sticker", icon: "⭐", name: "참 잘했어요",      desc: "칭찬 스티커를 공책에 붙여 줬어요" },
-      { id: "flip",    icon: "📒", name: "플립북",           desc: "공책을 옆으로 휘리릭 넘겼더니 그림이 움직여요" },
+      { id: "flip",    icon: "📒", name: "플립북",           desc: "공책을 왼쪽으로 휘리릭 넘겼더니 그림이 움직여요" },
       { id: "granny",  icon: "👵", name: "주인 할머니",      desc: "종을 딩딩딩 세 번 쳤더니 할머니가 나오셨어요" },
       { id: "crayon",  icon: "🖍", name: "무지개 크레파스",   desc: "크레파스 상자를 톡톡 두 번, 뚜껑이 열렸어요" },
-      { id: "top",     icon: "🌀", name: "쌩쌩 팽이",        desc: "팽이를 옆으로 휙 당겼더니 쌩쌩 돌아요" },
+      { id: "top",     icon: "🌀", name: "쌩쌩 팽이",        desc: "팽이를 오른쪽으로 휙 당겼더니 쌩쌩 돌아요" },
       { id: "cat",     icon: "🐈", name: "가게 앞 낮잠 고양이", desc: "가만히 있었더니 고양이가 와서 낮잠을" },
       { id: "slime",   icon: "🟢", name: "쭈욱 슬라임",      desc: "슬라임을 아래로 쭈욱 당겼더니 길게 늘어났어요" },
     ],
@@ -7671,7 +7671,7 @@ const WORKSHOP = (() => {
     id: "workshop", name: "산타의 장난감 공방", icon: "🧸", greet: "TOY FACTORY",
     bg: "linear-gradient(180deg, #2a1414 0%, #3a1c18 62%, #4a281e 74%, #2a1a14 75%, #1e120e 100%)",
     eggs: [
-      { id: "belt",   icon: "⚙️", name: "돌아가는 컨베이어", desc: "멈춘 컨베이어 벨트를 옆으로 밀었더니 다시 덜컹덜컹" },
+      { id: "belt",   icon: "⚙️", name: "돌아가는 컨베이어", desc: "멈춘 컨베이어 벨트를 오른쪽으로 밀었더니 다시 덜컹덜컹" },
       { id: "wrap",   icon: "🎁", name: "포장 완료",        desc: "곰 인형을 빈 상자에 쏙 넣었더니 리본이 사르르" },
       { id: "horse",  icon: "🐴", name: "뚝딱 목마",        desc: "작업대를 뚝딱뚝딱 세 번 두드렸더니 흔들 목마 완성" },
       { id: "music",  icon: "🎶", name: "오르골 발레리나",   desc: "오르골 태엽을 빙글 감았더니 발레리나가 빙그르르" },
@@ -7822,7 +7822,7 @@ const SUBWAY = (() => {
       { id: "esc",    icon: "↗️", name: "에스컬레이터",      desc: "에스컬레이터를 위로 쓸었더니 꼭대기에 에그가" },
       { id: "loop",   icon: "🟢", name: "순환선 한 바퀴",    desc: "노선도의 순환선을 따라 동그라미를 그렸어요" },
       { id: "arrive", icon: "🚇", name: "열차가 들어옵니다", desc: "가만히 기다렸더니 열차가 들어왔어요" },
-      { id: "psd",    icon: "🚪", name: "스크린도어",        desc: "스크린도어를 옆으로 쓸었더니 스르륵 열려요" },
+      { id: "psd",    icon: "🚪", name: "스크린도어",        desc: "스크린도어를 오른쪽으로 쓸었더니 스르륵 열려요" },
       { id: "encore", icon: "🎸", name: "앵콜!",            desc: "버스커에게 박수를 세 번 쳤더니 앵콜곡을" },
       { id: "can",    icon: "🥤", name: "덜컹 캔음료",       desc: "자판기 버튼을 톡톡 두 번, 음료가 덜컹" },
       { id: "locker", icon: "🔐", name: "물품 보관함",       desc: "보관함을 꾹 눌렀더니 문이 철컥 열렸어요" },
@@ -8274,7 +8274,7 @@ const PICNIC = (() => {
       { id: "lunch",  icon: "🍱", name: "엄마표 김밥",       desc: "도시락 뚜껑을 위로 열었더니 김밥이 가득" },
       { id: "kite",   icon: "🪁", name: "높이 높이 연",       desc: "얼레를 꾹 잡고 있었더니 연이 하늘 높이" },
       { id: "bubble", icon: "🫧", name: "왕 비눗방울",        desc: "비눗방울 막대로 동그라미를 그렸더니 커다란 방울이" },
-      { id: "seed",   icon: "🌬", name: "민들레 홀씨",        desc: "민들레를 옆으로 후~ 불었더니 홀씨가 날아가요" },
+      { id: "seed",   icon: "🌬", name: "민들레 홀씨",        desc: "민들레를 오른쪽으로 후~ 불었더니 홀씨가 날아가요" },
       { id: "ants",   icon: "🐜", name: "영차영차 개미",      desc: "과자 부스러기를 개미에게 줬더니 영차영차" },
       { id: "photo",  icon: "📸", name: "다 같이 찰칵",       desc: "카메라를 톡톡 눌렀더니 셋, 둘, 하나… 찰칵!" },
       { id: "tea",    icon: "🍵", name: "따끈한 보리차",      desc: "보온병을 꾹 눌렀더니 따끈한 보리차가 쪼르르" },
@@ -8405,7 +8405,7 @@ const BOARD = (() => {
       { id: "dice",  icon: "🎲", name: "주사위 6!",         desc: "주사위를 흔들어 던졌더니 6이 나왔어요" },
       { id: "spin",  icon: "🎡", name: "돌림판 빙글",       desc: "돌림판 둘레에 동그라미, 화살표가 빙글빙글" },
       { id: "card",  icon: "🃏", name: "한 번 더! 카드",    desc: "카드 더미를 톡톡 두 번, 「한 번 더!」 카드가 나왔어요" },
-      { id: "fan",   icon: "🪭", name: "카드 부채",         desc: "카드를 옆으로 쫙 펼쳤더니 에그 그림 카드가 한 장" },
+      { id: "fan",   icon: "🪭", name: "카드 부채",         desc: "카드를 오른쪽으로 쫙 펼쳤더니 에그 그림 카드가 한 장" },
       { id: "sand",  icon: "⏳", name: "모래시계 뒤집기",   desc: "모래시계를 톡톡톡, 뒤집었더니 모래 속에 에그가" },
       { id: "box",   icon: "📦", name: "상자 속 비밀 칸",   desc: "게임 상자를 꾹 눌렀더니 바닥 비밀 칸에 에그가" },
       { id: "goal",  icon: "🏁", name: "도착!",             desc: "말을 도착 칸까지 끌어다 놓았어요" },
@@ -8544,7 +8544,7 @@ const DUNGEON = (() => {
       { id: "bats",   icon: "🦇", name: "박쥐 떼",            desc: "가만히 있었더니 박쥐 떼가 휘익 지나가요" },
       { id: "trade",  icon: "💰", name: "수상한 상인",        desc: "상인을 꾹 붙잡았더니 귀한 물건을 보여 줬어요" },
       { id: "bones",  icon: "💀", name: "덜그럭 해골",        desc: "해골을 흔들었더니 덜그럭덜그럭 춤을" },
-      { id: "secret", icon: "🧱", name: "숨겨진 방",          desc: "금 간 벽을 옆으로 밀었더니 비밀 통로가" },
+      { id: "secret", icon: "🧱", name: "숨겨진 방",          desc: "금 간 벽을 오른쪽으로 밀었더니 비밀 통로가" },
     ],
     holds: { [O.MERCHANT]: 1.0 },
     drags: { [O.POTION]: true },
@@ -8944,7 +8944,7 @@ const MAPLE = (() => {
       { id: "tower",  icon: "🪨", name: "돌탑 소원",          desc: "돌탑을 꾹 눌러 돌 하나를 더 올렸어요" },
       { id: "chest",  icon: "🌰", name: "툭! 알밤",           desc: "밤송이를 톡톡 두 번, 가시 속에서 알밤이 툭" },
       { id: "spin",   icon: "🍁", name: "빙글빙글 단풍잎",    desc: "단풍나무 둘레를 빙글 돌았더니 단풍잎이 춤을" },
-      { id: "boat",   icon: "⛵", name: "단풍잎 배",          desc: "계곡물을 옆으로 쓸어 단풍잎 배를 띄웠어요" },
+      { id: "boat",   icon: "⛵", name: "단풍잎 배",          desc: "계곡물을 오른쪽으로 쓸어 단풍잎 배를 띄웠어요" },
       { id: "top",    icon: "🚩", name: "정상 도착!",         desc: "이정표를 위로 쓸어 산꼭대기까지 올라갔어요" },
       { id: "hello",  icon: "🥾", name: "안녕하세요~",        desc: "가만히 쉬고 있었더니 등산객이 인사를 건네요" },
       { id: "gust",   icon: "🌪", name: "가을바람 회오리",    desc: "화면을 세게 돌렸더니 낙엽이 회오리처럼" },
@@ -9060,7 +9060,7 @@ const SPORTS = (() => {
     bg: "linear-gradient(180deg, #0e1630 0%, #1e2a4a 35%, #34384e 50%, #2a2218 52%, #1c160e 100%)",
     eggs: [
       { id: "gourd",   icon: "🎊", name: "박 터뜨리기",        desc: "콩주머니를 박에 던졌더니 박이 쩍! 축 운동회" },
-      { id: "tug",     icon: "🪢", name: "영차영차 줄다리기",  desc: "줄을 옆으로 힘껏 당겼더니 우리 편 승리" },
+      { id: "tug",     icon: "🪢", name: "영차영차 줄다리기",  desc: "줄을 오른쪽으로 힘껏 당겼더니 우리 편 승리" },
       { id: "cheer",   icon: "📣", name: "이겨라 응원",        desc: "응원 술을 세 번 흔들었더니 응원단이 들썩" },
       { id: "flags",   icon: "🎌", name: "펄럭이는 만국기",    desc: "만국기 줄을 흔들었더니 깃발이 펄럭펄럭" },
       { id: "start",   icon: "🔫", name: "탕! 출발",           desc: "선생님을 꾹 눌렀더니 출발 신호가 탕!" },
@@ -9319,7 +9319,7 @@ const HALLOWEEN = (() => {
       { id: "spider",  icon: "🕷", name: "내려온 거미",         desc: "거미줄을 아래로 당겼더니 거미가 대롱대롱" },
       { id: "sheet",   icon: "👻", name: "이불 유령의 정체",    desc: "유령을 흔들었더니 이불 속에서 꼬마가 까꿍" },
       { id: "cat",     icon: "🐈‍⬛", name: "검은 고양이",        desc: "검은 고양이를 꾹 쓰다듬었더니 야옹" },
-      { id: "shadow",  icon: "🪟", name: "창문 속 그림자",      desc: "커튼을 옆으로 쓸었더니 창에 이상한 그림자가" },
+      { id: "shadow",  icon: "🪟", name: "창문 속 그림자",      desc: "커튼을 오른쪽으로 쓸었더니 창에 이상한 그림자가" },
       { id: "bats",    icon: "🦇", name: "보름달 박쥐",         desc: "가만히 있었더니 달 앞으로 박쥐가 휘익" },
     ],
     holds: { [O.CAT]: 1.0 },
@@ -9465,7 +9465,7 @@ const SLED = (() => {
       { id: "fight",   icon: "❄️", name: "눈싸움 한 판",       desc: "친구에게 눈뭉치를 세 번 던졌어요" },
       { id: "shake",   icon: "🌲", name: "우수수 눈 폭탄",      desc: "눈 쌓인 나무를 흔들었더니 눈이 우수수" },
       { id: "lift",    icon: "🚡", name: "리프트 타고 위로",    desc: "리프트를 위로 쓸었더니 언덕 꼭대기로" },
-      { id: "angel",   icon: "👼", name: "눈 천사",            desc: "눈밭을 옆으로 쓸었더니 눈 천사 모양이" },
+      { id: "angel",   icon: "👼", name: "눈 천사",            desc: "눈밭을 오른쪽으로 쓸었더니 눈 천사 모양이" },
       { id: "warm",    icon: "🔥", name: "따끈한 손난로",       desc: "꽁꽁 언 손으로 손난로를 꾹 쥐었어요" },
       { id: "icicle",  icon: "🧊", name: "똑! 고드름",          desc: "매점 지붕 고드름을 톡톡 두 번" },
       { id: "hare",    icon: "🐇", name: "눈토끼",             desc: "가만히 있었더니 하얀 눈토끼가 깡총" },
@@ -9707,13 +9707,13 @@ const STREETFOOD = (() => {
     id: "streetfood", name: "붕어빵 노점", icon: "🐟", greet: "WARM & SWEET",
     bg: "linear-gradient(180deg, #0c1028 0%, #1a1e3a 55%, #2a2838 70%, #1e1a24 71%, #141018 100%)",
     eggs: [
-      { id: "flip",    icon: "🐟", name: "노릇노릇 붕어빵",     desc: "붕어빵 틀을 옆으로 뒤집었더니 노릇노릇" },
+      { id: "flip",    icon: "🐟", name: "노릇노릇 붕어빵",     desc: "붕어빵 틀을 오른쪽으로 뒤집었더니 노릇노릇" },
       { id: "press",   icon: "🥞", name: "꾹꾹 호떡",           desc: "호떡을 꾹 눌렀더니 꿀이 지글지글" },
       { id: "potato",  icon: "🍠", name: "데굴데굴 군고구마",   desc: "군고구마 통을 흔들었더니 고구마가 데굴" },
       { id: "dip",     icon: "🍢", name: "어묵 국물 퐁당",      desc: "어묵 꼬치를 국물 통에 담갔어요" },
       { id: "bonus",   icon: "🎁", name: "사장님의 덤",         desc: "사장님께 세 번 인사했더니 하나 더 주셨어요" },
       { id: "nuts",    icon: "🌰", name: "군밤 타령",           desc: "군밤 팬을 빙글빙글 저었더니 톡톡 벌어져요" },
-      { id: "menu",    icon: "📋", name: "신메뉴 출시",         desc: "메뉴판을 옆으로 넘겼더니 슈크림 붕어빵!" },
+      { id: "menu",    icon: "📋", name: "신메뉴 출시",         desc: "메뉴판을 왼쪽으로 넘겼더니 슈크림 붕어빵!" },
       { id: "cat",     icon: "🐈", name: "따뜻한 자리 고양이",   desc: "가만히 있었더니 길고양이가 따뜻한 곳에 쏙" },
       { id: "cash",    icon: "🪙", name: "짤랑 계산",           desc: "돈통을 톡톡 두 번, 짤랑짤랑" },
       { id: "bun",     icon: "🥟", name: "모락모락 찐빵",       desc: "찜기 뚜껑을 위로 열었더니 찐빵이 모락모락" },
@@ -9838,9 +9838,9 @@ const CABIN = (() => {
       { id: "aurora", icon: "🌌", name: "창밖의 오로라",       desc: "김 서린 창문을 문질렀더니 밖에 오로라가" },
       { id: "icicle", icon: "🧊", name: "창가 고드름",         desc: "고드름을 톡톡 두 번, 똑 떨어졌어요" },
       { id: "tea",    icon: "🫖", name: "따끈한 차",           desc: "주전자를 꾹 눌러 따끈한 차를 따랐어요" },
-      { id: "mitten", icon: "🧤", name: "보송한 장갑",         desc: "빨랫줄 장갑을 옆으로 밀어 불 앞에 말렸어요" },
+      { id: "mitten", icon: "🧤", name: "보송한 장갑",         desc: "빨랫줄 장갑을 오른쪽으로 밀어 불 앞에 말렸어요" },
       { id: "story",  icon: "🪑", name: "흔들의자 이야기",     desc: "흔들의자를 세 번 흔들었더니 옛날이야기가" },
-      { id: "book",   icon: "📖", name: "겨울 동화책",         desc: "책을 옆으로 펼쳤더니 눈 그림이 가득" },
+      { id: "book",   icon: "📖", name: "겨울 동화책",         desc: "책을 왼쪽으로 펼쳤더니 눈 그림이 가득" },
       { id: "loaf",   icon: "🐈", name: "식빵 굽는 고양이",     desc: "가만히 있었더니 고양이가 난로 앞에서 식빵 자세" },
       { id: "radio",  icon: "📻", name: "겨울 라디오",         desc: "라디오 다이얼을 빙글 돌렸더니 노래가 흘러요" },
       { id: "attic",  icon: "🪜", name: "다락방 비밀",         desc: "다락방 사다리를 아래로 당겼더니 숨은 상자가" },
@@ -10083,7 +10083,7 @@ const ICEFISH = (() => {
       { id: "ramen",   icon: "🍜", name: "후루룩 컵라면",  desc: "컵라면을 톡톡 두 번, 김이 모락모락" },
       { id: "flag",    icon: "🚩", name: "입질 깃발",      desc: "깃발을 위로 올렸더니 번쩍! 입질이 왔어요" },
       { id: "bucket",  icon: "🪣", name: "펄떡 빙어",      desc: "양동이를 흔들었더니 빙어가 펄떡 뛰어올라요" },
-      { id: "snowman", icon: "⛄", name: "고개 돌린 눈사람", desc: "눈사람을 옆으로 밀었더니 고개를 휙" },
+      { id: "snowman", icon: "⛄", name: "고개 돌린 눈사람", desc: "눈사람을 오른쪽으로 밀었더니 고개를 휙" },
       { id: "warm",    icon: "🔥", name: "따뜻한 손",      desc: "핫팩을 낚시꾼에게 끌어다 줬어요" },
       { id: "aurora",  icon: "🌌", name: "오로라",         desc: "화면을 세게 돌렸더니 하늘에 오로라가 출렁" },
       { id: "snore",   icon: "💤", name: "텐트 속 드르렁", desc: "가만히 있었더니 텐트에서 코 고는 소리가" },
@@ -10195,7 +10195,7 @@ const PLAYGROUND = (() => {
     bg: "linear-gradient(180deg, #100c22 0%, #261a36 40%, #3e2632 64%, #2a1c12 65%, #1a1008 100%)",
     eggs: [
       { id: "slide",  icon: "🛝", name: "슝— 미끄럼틀",   desc: "미끄럼틀을 아래로 쓸었더니 낙엽이 슝" },
-      { id: "swing",  icon: "🪢", name: "하늘까지 그네",   desc: "그네를 옆으로 밀었더니 하늘 높이" },
+      { id: "swing",  icon: "🪢", name: "하늘까지 그네",   desc: "그네를 오른쪽으로 밀었더니 하늘 높이" },
       { id: "seesaw", icon: "⚖️", name: "쿵덕쿵덕 시소",   desc: "시소를 톡톡 두 번, 쿵덕쿵덕" },
       { id: "flag",   icon: "🚩", name: "정글짐 꼭대기",   desc: "정글짐을 꾹 붙잡고 올라갔더니 꼭대기에 깃발이" },
       { id: "castle", icon: "🏰", name: "모래성",          desc: "모래 양동이를 모래밭에 끌어다 엎었더니 모래성이" },
@@ -10611,25 +10611,25 @@ const HARD = (() => {
   // [동작, 아이콘, 이름, 설명]  t3 세 번 톡 · dt 두 번 톡 · hold 꾹 · up/down 위아래로 쓸기 · side 옆으로 쓸기 · shake 흔들기 · circ 둘레에 동그라미
   const E = {
     trophy: [["t3", "🥚", "꿈틀 알", "알 보관함을 세 번 두드렸더니 맨 윗칸 알이 꿈틀"], ["hold", "🥇", "황금 에그", "보관함을 꾹 눌렀더니 맨 위 칸에 황금 에그가"],
-      ["down", "🏷", "떨어진 이름표", "보관함을 아래로 쓸었더니 이름표가 툭"], ["side", "🗄", "숨은 서랍", "보관함을 옆으로 밀었더니 서랍이 스르륵"], ["circ", "💫", "빙글빙글 알", "보관함 둘레에 동그라미, 알이 빙글 돌아요"]],
+      ["down", "🏷", "떨어진 이름표", "보관함을 아래로 쓸었더니 이름표가 툭"], ["side", "🗄", "숨은 서랍", "보관함을 오른쪽으로 밀었더니 서랍이 스르륵"], ["circ", "💫", "빙글빙글 알", "보관함 둘레에 동그라미, 알이 빙글 돌아요"]],
     radar: [["dt", "🎶", "오르골 멜로디", "오르골을 톡톡 두 번, 딩동댕 멜로디가 흘러요"], ["hold", "💃", "춤추는 인형", "오르골을 꾹 눌렀더니 인형이 천천히 빙글"],
-      ["up", "🎵", "날아오르는 음표", "오르골을 위로 쓸었더니 음표가 둥실둥실"], ["side", "🔑", "태엽 감기", "오르골 태엽을 옆으로 감았어요"], ["shake", "✨", "반짝 오르골", "오르골을 흔들었더니 반짝이가 흩날려요"]],
+      ["up", "🎵", "날아오르는 음표", "오르골을 위로 쓸었더니 음표가 둥실둥실"], ["side", "🔑", "태엽 감기", "오르골 태엽을 오른쪽으로 감았어요"], ["shake", "✨", "반짝 오르골", "오르골을 흔들었더니 반짝이가 흩날려요"]],
     globe: [["t3", "🌐", "빙글 지구본", "장난감 지구본을 톡톡톡, 바다가 반짝여요"], ["hold", "📍", "우리 동네", "지구본을 꾹 눌렀더니 우리 동네에 빨간 점이"],
       ["down", "🐧", "남극 탐험", "지구본을 아래로 굴렸더니 남극에서 펭귄이 손을 흔들어요"], ["shake", "🌏", "흩어진 대륙", "지구본을 흔들었더니 대륙이 퍼즐처럼 흩어졌다 모여요"], ["circ", "🛰", "종이 인공위성", "지구본 둘레에 동그라미, 종이 위성이 궤도를 돌아요"]],
     mapb: [["dt", "🗺", "빨간 별표", "크레파스 보물 지도를 톡톡 두 번, 빨간 별표가 생겨요"], ["hold", "🔍", "돋보기", "지도를 꾹 눌러 돋보기로 들여다봤어요"],
-      ["up", "📜", "지도 뒷면", "지도를 위로 들췄더니 뒷면에 비밀 쪽지가"], ["side", "✏️", "점선 따라", "지도를 옆으로 쓸었더니 점선이 길이 돼요"], ["circ", "❌", "X 표시", "지도 둘레에 동그라미, 보물 자리에 X가 생겨요"]],
+      ["up", "📜", "지도 뒷면", "지도를 위로 들췄더니 뒷면에 비밀 쪽지가"], ["side", "✏️", "점선 따라", "지도를 오른쪽으로 쓸었더니 점선이 길이 돼요"], ["circ", "❌", "X 표시", "지도 둘레에 동그라미, 보물 자리에 X가 생겨요"]],
     neon: [["t3", "🚩", "글자 깃발", "가랜드를 세 번 톡톡톡, 글자가 하나씩 켜져요"], ["circ", "🌈", "무지개 가랜드", "가랜드 둘레에 동그라미, 무지개색으로 물들어요"],
-      ["down", "🎐", "살랑 가랜드", "가랜드를 아래로 쓸었더니 바람에 살랑살랑"], ["side", "➡️", "흐르는 글자", "가랜드를 옆으로 밀었더니 글자가 줄줄 흘러가요"], ["shake", "🎊", "꽃가루", "가랜드를 흔들었더니 꽃가루가 팡"]],
+      ["down", "🎐", "살랑 가랜드", "가랜드를 아래로 쓸었더니 바람에 살랑살랑"], ["side", "➡️", "흐르는 글자", "가랜드를 오른쪽으로 밀었더니 글자가 줄줄 흘러가요"], ["shake", "🎊", "꽃가루", "가랜드를 흔들었더니 꽃가루가 팡"]],
     incub: [["dt", "🥚", "톡톡 노크", "부활절 바구니를 톡톡 두 번, 알 속에서도 톡톡 대답해요"], ["hold", "🧣", "포근한 담요", "바구니를 꾹 눌러 담요를 덮어 줬어요"],
       ["up", "🪶", "날리는 깃털", "바구니를 위로 쓸었더니 깃털이 둥실"], ["down", "💤", "잠든 알", "바구니를 아래로 쓸었더니 알들이 새근새근"], ["shake", "🐣", "데굴데굴 알", "바구니를 흔들었더니 알이 데굴데굴"]],
     prism: [["t3", "🔺", "일곱 갈래 빛", "프리즘을 톡톡톡, 빛이 일곱 갈래로"], ["hold", "🌈", "무지개 기둥", "프리즘을 꾹 눌렀더니 천장까지 무지개 기둥이"],
-      ["up", "✨", "떠오른 프리즘", "프리즘을 위로 쓸었더니 공중에 둥실"], ["side", "🎨", "색 바꾸기", "프리즘을 옆으로 돌렸더니 방 색깔이 바뀌어요"], ["circ", "🪩", "빙글 무지개", "프리즘 둘레에 동그라미, 무지개가 방을 빙 돌아요"]],
+      ["up", "✨", "떠오른 프리즘", "프리즘을 위로 쓸었더니 공중에 둥실"], ["side", "🎨", "색 바꾸기", "프리즘을 오른쪽으로 돌렸더니 방 색깔이 바뀌어요"], ["circ", "🪩", "빙글 무지개", "프리즘 둘레에 동그라미, 무지개가 방을 빙 돌아요"]],
     term: [["dt", "📺", "만화 시간", "브라운관 TV를 톡톡 두 번, 지직— 만화가 시작돼요"], ["down", "📓", "채널 돌리기", "화면을 아래로 내렸더니 채널이 바뀌어요"],
-      ["side", "📡", "안테나 맞추기", "안테나를 옆으로 돌렸더니 화면이 또렷해요"], ["shake", "👾", "튀어나온 픽셀", "TV를 흔들었더니 픽셀 친구가 튀어나와요"], ["circ", "🔄", "지지직", "TV 둘레에 동그라미, 화면이 지지직 새로고침"]],
+      ["side", "📡", "안테나 맞추기", "안테나를 오른쪽으로 돌렸더니 화면이 또렷해요"], ["shake", "👾", "튀어나온 픽셀", "TV를 흔들었더니 픽셀 친구가 튀어나와요"], ["circ", "🔄", "지지직", "TV 둘레에 동그라미, 화면이 지지직 새로고침"]],
     hat: [["t3", "🎩", "들썩 모자", "옷장을 톡톡톡, 옷장 위 모자가 들썩"], ["hold", "🧥", "코트 주머니", "옷장을 꾹 눌렀더니 문이 열리고 코트 주머니에 에그가"],
       ["up", "🪶", "휘날리는 깃털", "옷장을 위로 쓸었더니 깃털이 휘날려요"], ["shake", "🔦", "떨어진 손전등", "옷장을 흔들었더니 손전등이 툭"], ["circ", "🪃", "돌아온 부메랑", "옷장 둘레에 동그라미, 부메랑이 휙 돌아와요"]],
     vault: [["dt", "🍪", "과자 깡통", "보물 깡통을 톡톡 두 번, 달그락 소리가 나요"], ["hold", "🔓", "열린 뚜껑", "깡통 뚜껑을 꾹 눌렀더니 퐁 열려요"],
-      ["up", "🔮", "쏟아지는 구슬", "깡통을 위로 기울였더니 구슬이 와르르"], ["side", "🃏", "숨은 딱지", "깡통을 옆으로 밀었더니 딱지가 쏙"], ["shake", "💎", "반짝 스티커", "깡통을 흔들었더니 반짝이 스티커가 달그락"]],
+      ["up", "🔮", "쏟아지는 구슬", "깡통을 위로 기울였더니 구슬이 와르르"], ["side", "🃏", "숨은 딱지", "깡통을 오른쪽으로 밀었더니 딱지가 쏙"], ["shake", "💎", "반짝 스티커", "깡통을 흔들었더니 반짝이 스티커가 달그락"]],
   };
   const eggs = []; for (const k of K) for (const e of E[k]) eggs.push({ id: k + "_" + e[0], icon: e[1], name: e[2], desc: e[3] });
   const has = (k, g) => E[k].some(e => e[0] === g);
@@ -10640,10 +10640,15 @@ const HARD = (() => {
   const HSTAGE = () => Math.min(5, Math.floor((typeof FOUND !== "undefined" && FOUND.hard ? FOUND.hard.size : 0) / 10));
   const HU = (h, l, a) => { const sI = HSTAGE(); return `hsla(${((h % 360) + 360) % 360},${Math.round(78 * Math.min(1, SATS[sI]))}%,${(l == null ? 76 : Math.min(92, l + 12)) * LITS[sI]}%,${a == null ? 1 : a})`; };
   const stage = () => Math.min(5, Math.floor((FOUND.hard ? FOUND.hard.size : 0) / 10));
+  // 10개씩 묶음: 물건 10개에서 하나씩, 동작이 고루 섞이게 (물건 i의 (묶음+i)번째 미션). 지금 묶음을 다 찾아야 다음 묶음이 열려요
+  const BM = (k, b) => { const m = E[k][(b + K.indexOf(k)) % E[k].length]; return m ? m[0] : null; };
+  const batch = () => { for (let b = 0; b < 5; b++) if (K.some(k => !(FOUND.hard && FOUND.hard.has(k + "_" + BM(k, b))))) return b; return 5; };
+  const active = (k, g) => { const b = batch(); return b < 5 && BM(k, b) === g; };
   function hit(k, g){
     const b = L.ob[k]; if (!b) return false;
     if (FOUND.hard && FOUND.hard.has(k + "_" + g)) return false;   // 이미 찾은 미션은 조용히 넘어가요
     if (!has(k, g)){ S.nope = { k, t }; tone(180, 0, .08, .02, "triangle"); return false; }
+    if (!active(k, g)) return false;                                 // 이번 묶음의 미션이 아니면 아무 반응 없어요
     S.fx[k] = { g, t }; const before = stage(); findEgg(k + "_" + g, b.c + b.w / 2, b.r + 1);
     const f = SND[g]; tone(f[0], 0, .12, .025, "triangle"); tone(f[1], .1, .2, .02, "sine");
     if (stage() > before){ S.up = t; const sN = stage(); setTimeout(() => { resize(); try { typer.set(GREETS[sN]); } catch(_){} sN >= 2 && sN <= 4 ? melody([784, 698, 587, 523, 440], 0.16, "sine", 0.025) : melody([523, 659, 784, 1047, 1319, 1568], 0.09, "square", 0.025); }, 600); }
@@ -10682,6 +10687,7 @@ const HARD = (() => {
     holds: Object.fromEntries(K.filter(k => has(k, "hold")).map(k => [O[k], 1.0])),
     reset(){ return { _taps: {}, fx: {}, nope: null, up: 0 }; },
     stnames: STNAME,
+    activeLeft(){ const b = batch(); if (b >= 5) return []; return K.filter(k => !FOUND.hard.has(k + "_" + BM(k, b))).map(k => eggs.find(e => e.id === k + "_" + BM(k, b))); },
     memo(id, n){ const k = id.split("_")[0], m = MEMO[k]; return m ? m[Math.min(4, Math.floor((n - 1) / 10))] : ""; },
     metrics(){ fs = clamp(Math.round(Math.min(W / 100, H / 46)), 7, 13); },
     layout(){
@@ -10703,7 +10709,7 @@ const HARD = (() => {
     dtap(own){ const k = KO(own); if (k && has(k, "dt")) hit(k, "dt"); },
     onHold(own){ const k = KO(own); if (k) hit(k, "hold"); },
     swipe(dir, own){ const k = KO(own); if (k) hit(k, dir); },
-    swipeH(dir, own){ const k = KO(own); if (k && has(k, "side")){ hit(k, "side"); return true; } return false; },
+    swipeH(dir, own){ const k = KO(own); if (dir === "right" && k && has(k, "side")){ hit(k, "side"); return true; } return false; },
     shake(own){ const k = KO(own); if (k) hit(k, "shake"); },
     circle(c, r){
       let best = null, bd = 1e9;
@@ -10942,7 +10948,7 @@ const AQUA = (() => {
       { id: "clown",  icon: "🐠", name: "말미잘 숨바꼭질",  desc: "흰동가리를 톡톡톡, 말미잘 속으로 쏙" },
       { id: "shark",  icon: "🦈", name: "상어의 미소",      desc: "가만히 기다렸더니 상어가 유리 앞에서 씩" },
       { id: "turtle", icon: "🐢", name: "숨 쉬는 거북이",   desc: "거북이를 위로 쓸었더니 수면으로 둥실" },
-      { id: "crab",   icon: "🦀", name: "옆걸음 게",        desc: "게를 옆으로 쓸었더니 총총총 옆걸음" },
+      { id: "crab",   icon: "🦀", name: "옆걸음 게",        desc: "게를 오른쪽으로 쓸었더니 총총총 옆걸음" },
       { id: "kid",    icon: "👦", name: "유리에 손바닥",    desc: "꼬마를 꾹 눌렀더니 물고기들이 몰려왔어요" },
       { id: "star",   icon: "⭐", name: "불가사리 산책",    desc: "불가사리를 끌어다 바위 위에 올려 줬어요" },
       { id: "ray",    icon: "🌊", name: "모래 속 가오리",   desc: "화면을 흔들었더니 모래 속에서 가오리가" },
@@ -11056,13 +11062,13 @@ const CLASSROOM = (() => {
     id: "classroom", name: "3학년 2반 교실", icon: "🏫", greet: "GOOD AFTERNOON",
     bg: "linear-gradient(180deg, #2e3a30 0%, #34432f 60%, #4a3424 61%, #2a1c14 100%)",
     eggs: [
-      { id: "erase",   icon: "🧽", name: "칠판 지우기",     desc: "칠판을 옆으로 쓱 닦았더니 숨은 낙서가" },
+      { id: "erase",   icon: "🧽", name: "칠판 지우기",     desc: "칠판을 오른쪽으로 쓱 닦았더니 숨은 낙서가" },
       { id: "dust",    icon: "💨", name: "분필 가루 폭탄",  desc: "칠판지우개를 탈탈 흔들었더니 하얀 가루가 펑" },
       { id: "plane",   icon: "✈️", name: "종이비행기",      desc: "책상 위 종이비행기를 위로 휙, 창밖으로 날아갔어요" },
       { id: "fish",    icon: "🐟", name: "금붕어 점프",     desc: "어항을 톡톡 두 번, 금붕어가 퐁 뛰어올랐어요" },
       { id: "bell",    icon: "🔔", name: "점심시간",        desc: "스피커를 꾹 누르니 딩동댕~ 점심시간 방송" },
       { id: "note",    icon: "💌", name: "쪽지 전달",       desc: "쪽지를 끌어다 짝꿍에게 몰래 건넸어요" },
-      { id: "window",  icon: "🌸", name: "봄바람",          desc: "창문을 옆으로 드르륵 열었더니 꽃잎이 들어와요" },
+      { id: "window",  icon: "🌸", name: "봄바람",          desc: "창문을 오른쪽으로 드르륵 열었더니 꽃잎이 들어와요" },
       { id: "bow",     icon: "🙇", name: "차렷, 경례!",     desc: "반장을 톡톡톡 세 번, 다 같이 인사해요" },
       { id: "time",    icon: "🗓", name: "오늘은 체육",     desc: "시간표에 동그라미를 그렸더니 다들 신났어요" },
       { id: "teacher", icon: "👩‍🏫", name: "담임 선생님",   desc: "가만히 있었더니 선생님이 들어오셨어요" },
@@ -11245,7 +11251,7 @@ const OFFICE = (() => {
       { id: "mate",   icon: "😪", name: "졸던 동료",       desc: "옆자리 동료를 두 번 톡톡, 헉 몇 시야?" },
       { id: "night",  icon: "🌃", name: "블라인드 너머",   desc: "창문을 위로 쓸어 블라인드를 올렸더니 야경이" },
       { id: "midnight", icon: "🕛", name: "자정",          desc: "가만히 있었더니 시계가 자정을 가리켜요" },
-      { id: "board",  icon: "🗓", name: "마감 지우기",     desc: "화이트보드를 옆으로 쓱, 마감 대신 휴가가" },
+      { id: "board",  icon: "🗓", name: "마감 지우기",     desc: "화이트보드를 오른쪽으로 쓱, 마감 대신 휴가가" },
       { id: "trash",  icon: "🗑", name: "구겨진 종이 골인", desc: "휴지통을 두 번 톡톡, 종이 뭉치가 쏙" },
     ],
     holds: { [O.LIGHT]: 1.2 },
@@ -11359,7 +11365,7 @@ const BUS = (() => {
       { id: "beep",   icon: "💳", name: "삑, 환승입니다",   desc: "카드 단말기를 두 번 톡톡" },
       { id: "fog",    icon: "💗", name: "김 서린 창문",     desc: "창문에 동그라미를 그렸더니 하트가" },
       { id: "strap",  icon: "🫱", name: "흔들흔들 손잡이",  desc: "손잡이를 잡고 흔들었어요" },
-      { id: "sign",   icon: "📟", name: "전광판",           desc: "전광판을 옆으로 쓸었더니 「집까지 3정거장」" },
+      { id: "sign",   icon: "📟", name: "전광판",           desc: "전광판을 왼쪽으로 쓸었더니 「집까지 3정거장」" },
       { id: "nap",    icon: "😴", name: "어깨 빌려주기",    desc: "조는 승객을 꾹, 어깨에 기대 잠들었어요" },
       { id: "music",  icon: "🎧", name: "이어폰 노래",      desc: "휴대폰을 두 번 톡톡, 좋아하는 노래가" },
       { id: "moon",   icon: "🌙", name: "따라오는 달",      desc: "가만히 창밖을 보니 달이 계속 따라와요" },
@@ -11448,12 +11454,12 @@ const ONEROOM = (() => {
     bg: "linear-gradient(180deg, #1a1628 0%, #241e34 66%, #3a2a22 67%, #241a14 100%)",
     eggs: [
       { id: "ramen",  icon: "🍜", name: "야식 라면",        desc: "냄비를 꾹 눌러 보글보글 끓였어요" },
-      { id: "box",    icon: "📦", name: "택배 언박싱",      desc: "택배 상자 테이프를 옆으로 쭉 뜯었어요" },
+      { id: "box",    icon: "📦", name: "택배 언박싱",      desc: "택배 상자 테이프를 오른쪽으로 쭉 뜯었어요" },
       { id: "fridge", icon: "🥚", name: "텅 빈 냉장고",     desc: "냉장고를 두 번 톡톡, 달걀 하나만 덩그러니" },
       { id: "laundry",icon: "👕", name: "빨래 개기",        desc: "빨래 건조대를 위로 쓸었더니 차곡차곡" },
       { id: "call",   icon: "💻", name: "랜선 친구들",      desc: "노트북을 톡톡톡, 친구들과 영상 통화" },
       { id: "alarm",  icon: "⏰", name: "알람 끄기",        desc: "울리는 알람시계를 잡고 흔들었어요" },
-      { id: "kick",   icon: "🛏", name: "이불 킥",          desc: "불 끄고 누웠더니 오늘 일이 떠올라서… 침대를 옆으로 쓱, 이불 킥!" },
+      { id: "kick",   icon: "🛏", name: "이불 킥",          desc: "불 끄고 누웠더니 오늘 일이 떠올라서… 침대를 오른쪽으로 쓱, 이불 킥!" },
       { id: "photo",  icon: "🖼", name: "옛날 사진",        desc: "액자를 꾹 눌렀더니 어릴 적 우리 집 사진이" },
       { id: "cactus", icon: "🌵", name: "선인장 꽃",        desc: "가만히 있었더니 선인장에 꽃이 피었어요" },
       { id: "dark",   icon: "🌌", name: "불 끄고 누우면",   desc: "스위치를 톡, 불을 끄니 창밖 별이 보여요" },
@@ -11556,7 +11562,7 @@ const CVS = (() => {
       { id: "kimbap", icon: "🍙", name: "삼각김밥 뜯기",    desc: "삼각김밥을 아래로 쓱, 1-2-3 성공" },
       { id: "cup",    icon: "🍜", name: "컵라면 물 붓기",   desc: "컵라면을 끌어다 온수기에 갖다 댔어요" },
       { id: "oneplus",icon: "🎁", name: "1+1 득템",         desc: "1+1 표시를 두 번 톡톡" },
-      { id: "fridge", icon: "🧃", name: "음료 냉장고",      desc: "냉장고 문을 옆으로 밀었더니 찬바람이" },
+      { id: "fridge", icon: "🧃", name: "음료 냉장고",      desc: "냉장고 문을 오른쪽으로 밀었더니 찬바람이" },
       { id: "clerk",  icon: "🧑", name: "알바생의 미소",    desc: "알바생을 톡톡톡, 좋은 밤 되세요~" },
       { id: "cat",    icon: "🐈", name: "창밖 고양이",      desc: "가만히 기다렸다가 유리창에 나타난 고양이를 톡" },
       { id: "umb",    icon: "☂️", name: "우산 빌려 가기",   desc: "우산꽂이를 흔들었더니 우산 하나가 툭" },
@@ -11691,7 +11697,7 @@ const FLOWERMKT = (() => {
       { id: "bee",     icon: "🐝", name: "꿀벌 손님",     desc: "꽃 사이를 날아다니는 꿀벌을 톡" },
       { id: "bloom",   icon: "🌷", name: "활짝 튤립",     desc: "꽃봉오리 화분을 톡톡 두 번, 튤립이 활짝" },
       { id: "awning",  icon: "⛱", name: "차양 내리기",   desc: "가게 차양을 아래로 쓱 내렸어요" },
-      { id: "cart",    icon: "🛒", name: "꽃 손수레",     desc: "꽃 손수레를 옆으로 밀었더니 덜컹덜컹" },
+      { id: "cart",    icon: "🛒", name: "꽃 손수레",     desc: "꽃 손수레를 오른쪽으로 밀었더니 덜컹덜컹" },
       { id: "petals",  icon: "🌸", name: "꽃잎 바람",     desc: "화면을 흔들었더니 꽃잎이 바람에 날려요" },
       { id: "ribbon",  icon: "🎀", name: "리본 묶기",     desc: "리본 둘레에 동그라미를 그렸더니 예쁘게 묶였어요" },
       { id: "bfly",    icon: "🦋", name: "나비 손님",     desc: "가만히 있었더니 나비가 꽃 위에 살포시" },
@@ -12422,7 +12428,7 @@ const CARROTFIELD = (() => {
       { id: "pull",    icon: "🥕", name: "왕당근 쑥",     desc: "당근 잎을 위로 쓱 잡아당겼더니 커다란 당근이 쑥" },
       { id: "sow",     icon: "🌱", name: "씨앗 심기",     desc: "씨앗 봉지를 끌어다 빈 고랑에 놓았더니 새싹이 쏙" },
       { id: "scare",   icon: "🎩", name: "허수아비 인사",   desc: "허수아비를 톡, 모자를 들어 인사해요" },
-      { id: "gate",    icon: "🚪", name: "울타리 문",     desc: "울타리 문을 옆으로 쓱 밀어 열었어요" },
+      { id: "gate",    icon: "🚪", name: "울타리 문",     desc: "울타리 문을 오른쪽으로 쓱 밀어 열었어요" },
       { id: "kite",    icon: "🪁", name: "연날리기",      desc: "연 얼레를 꾹 누르고 있었더니 연이 높이높이" },
       { id: "bug",     icon: "🐛", name: "양배추 애벌레",   desc: "양배추를 톡톡 두 번, 애벌레가 빼꼼" },
       { id: "sun",     icon: "☀️", name: "해님 반짝",     desc: "해 둘레에 동그라미를 그렸더니 햇살이 반짝" },
@@ -12549,7 +12555,7 @@ const BURROW = (() => {
       { id: "lamp",    icon: "🍄", name: "버섯 등불",     desc: "버섯 등을 톡 눌렀더니 굴 안이 환해져요" },
       { id: "top",     icon: "🌀", name: "팽이 빙글",     desc: "손가락으로 빙글빙글 세게 돌렸더니 팽이가 쌩쌩" },
       { id: "bed",     icon: "🛏", name: "잠든 아기 토끼",   desc: "이불을 꾹 눌렀더니 아기 토끼가 새근새근" },
-      { id: "roots",   icon: "🌿", name: "뿌리 커튼",     desc: "늘어진 뿌리를 옆으로 쓱 걷었더니 숨은 방이" },
+      { id: "roots",   icon: "🌿", name: "뿌리 커튼",     desc: "늘어진 뿌리를 오른쪽으로 쓱 걷었더니 숨은 방이" },
       { id: "honey",   icon: "🍯", name: "꿀 한 방울",     desc: "꿀단지를 톡톡 두 번, 꿀이 똑" },
       { id: "soup",    icon: "🥣", name: "당근 수프",     desc: "당근을 끌어다 냄비에 퐁당 넣었어요" },
       { id: "yarn",    icon: "🧶", name: "실타래 감기",    desc: "실타래 둘레에 동그라미를 그려 실을 감았어요" },
@@ -12593,8 +12599,8 @@ const BURROW = (() => {
       // ── 흙벽: 동글동글 굴 모양 + 돌멩이 ──
       for (let r = 0; r < G; r++) for (let c = 0; c < cols; c++){ const h = hash(c, r, 3); if (h < 0.06) put(c, r, -97, h < 0.02 ? "o" : (h < 0.04 ? "." : "`"), "rgba(190,140,90,.35)", O.WALL); }
       // ── 천장 + 늘어진 잔뿌리 (잡고 흔들어요) ──
-      for (let c = 0; c < cols; c++){ put(c, 0, -90, "~", "#7a5a3a", O.CEIL); put(c, 1, -90, (c % 3) ? "-" : "~", "rgba(140,100,60,.7)", O.CEIL); if (c % 9 === 4) vline(c, 2, 2 + (c * 13) % 2, -89, (r) => (r + c) % 2 ? "j" : ")", "rgba(184,148,90,.7)", O.CEIL); }
-      bnArea(0, 0, cols, 4, O.CEIL);
+      for (let c = 0; c < cols; c++){ put(c, 0, -90, "~", "#7a5a3a", O.CEIL); put(c, 1, -90, (c % 3) ? "-" : "~", "rgba(140,100,60,.7)", O.CEIL); if (c % 9 === 4) vline(c, 2, 4 + (c * 13) % 2, -89, (r) => (r + c) % 2 ? "j" : ")", "rgba(184,148,90,.7)", O.CEIL); }
+      bnArea(0, 0, cols, 6, O.CEIL);
       if (!S.dust) bnTip(Math.round(vis * 0.27), 3, "↔ 천장 뿌리를 잡고 흔들기");
       const dz = S.dust && t - S.dust < 2.5;
       if (dz) for (let k = 0; k < 26; k++){ const u = (t - S.dust) * 10 + k * 0.4; put((hash(k, 5, 1) * vis) | 0, (u % (G - 2)) | 0, 1e3, k % 3 ? "." : ",", "#c8945a", 0); }
@@ -14053,7 +14059,7 @@ const LIFE = (() => {
     alley: { dog: "쓰레기봉투를 꾹 누르고, 냄새 맡고 온 강아지를 톡" }, rooftop: { mate: "옥탑방을 세 번 두드리고, 나온 룸메이트를 톡", moon: "달을 꾹 누르고 있었더니 달이 웃었어요" },
     grave: { owl: "비석을 꾹 누르고, 눈이 빛나는 부엉이를 톡", crypt: "납골당을 똑똑똑 두드렸더니 유령이 나왔어요" },
     country: { dog: "할머니 집을 세 번 두드리고, 달려온 강아지를 톡" }, library: { cat: "책장을 꾹 누르고, 책장 위를 걷는 고양이를 톡" },
-    ceremony: { geese: "풍선을 꾹 누르고, 행진하는 거위를 톡", scroll: "졸업장을 옆으로 쓸어 펼쳤어요" },
+    ceremony: { geese: "풍선을 꾹 누르고, 행진하는 거위를 톡", scroll: "졸업장 둘레에 동그라미를 그렸어요" },
     pixel: { bird: "구름을 꾹 누르고, 날아온 새를 톡", oneup: "하트를 세 번 톡톡톡 — 1UP!" },
     tarot: { cat: "낡은 책을 꾹 누르고, 걸어온 검은 고양이를 톡", hour: "모래시계를 아래로 쓸어 뒤집었어요" },
     tennis: { pigeon: "벤치를 톡톡톡 두드리고, 내려앉은 비둘기를 톡", cloud: "구름을 꾹 눌러 붙잡았어요" },
@@ -14301,10 +14307,10 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
   let HINT = null;
   const HINT_PER_MAP = 2;
   // 이어지는 미션 힌트: [물건 이름, 할 일, (이 단계가 끝났다고 볼 에그)] — 지금 해야 할 단계를 동그라미로 짚고 할 일을 같이 보여 줘요
-  const OPEN1 = ["카드", "먼저 덮인 카드를 옆으로 끌어서 펼쳐요", "open"];
+  const OPEN1 = ["카드", "먼저 덮인 카드를 오른쪽으로 쓸어서 펼쳐요", "open"];
   const HCHAIN = {
     lab: { prof: [["문", "톡톡톡 세 번 두드려요"], ["선생님", "빼꼼 나타나면 톡"]], flask: [["빨간 시약병", "빨강 → 초록 → 파랑 순서로 톡"]], magnet: [["자석", "끌어다 철가루 접시에"]] },
-    ceremony: { geese: [["풍선", "꾹 누르고 기다려요"], ["거위", "행진하는 거위를 톡"]], shake: [["졸업장", "먼저 옆으로 쓸어 펼쳐요", "scroll"], ["교장 선생님", "톡 인사해요"]], scroll: [["졸업장", "옆으로 쓸어요"]] },
+    ceremony: { geese: [["풍선", "꾹 누르고 기다려요"], ["거위", "행진하는 거위를 톡"]], shake: [["졸업장", "먼저 졸업장 둘레에 동그라미를 그려요", "scroll"], ["교장 선생님", "톡 인사해요"]], scroll: [["졸업장", "옆으로 쓸어요"]] },
     alley: { dog: [["쓰레기봉투", "꾹 누르고 기다려요"], ["강아지", "냄새 맡고 온 강아지를 톡"]] },
     kitchen: { spin: [["도마", "탁탁탁 세 번 두드려 당근을 썰어요", "chop"], ["당근", "썬 당근을 끌어다 샐러드 탈수기에 넣고, 화면을 세게 빙글빙글"]] },
     bsquare: { parade: [["종", "종탑의 종을 톡 쳐서 토끼들을 불러요", "bell"], ["큰북", "모인 토끼 악대의 큰북을 톡톡 두 번"]] },
@@ -14322,9 +14328,9 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
     backalley: { cctv: [["CCTV", "꾹 누르고 있어요"]] }, opera: { mask: [["가면", "꾹 누르고 있어요"]] },
     hangang: { wish: [["남산타워", "꾹 눌러 도시 불을 꺼요", "black"], ["별똥별", "깜깜한 하늘을 지나가는 별똥별을 톡"]],
       heart: [["*", "화면을 마구 흔들어 불꽃 축제를 열어요", "fire"], ["불꽃", "하늘로 올라가는 불꽃을 톡"]], fish: [["*", "가만히 강을 바라보며 기다려요"]], chicken: [["휴대폰", "두 번 톡톡 주문해요"], ["배달 오토바이", "도착하면 톡"]], ramen: [["편의점", "두 번 톡톡"]] },
-    oneroom: { alarm: [["알람시계", "톡 하면 울려요. 울릴 때 그 위에서 흔들어요"]], kick: [["스위치", "먼저 불을 꺼요", "dark"], ["침대", "옆으로 쓱"]] },
+    oneroom: { alarm: [["알람시계", "톡 하면 울려요. 울릴 때 그 위에서 흔들어요"]], kick: [["스위치", "먼저 불을 꺼요", "dark"], ["침대", "오른쪽으로 쓱"]] },
     office: { lights: [["시계", "가만히 기다려 자정을 넘겨요", "midnight"], ["형광등", "꾹 눌러요"]], save: [["키보드", "여섯 번 넘게 마구 톡톡톡"]] },
-    bus: { bell: [["전광판", "옆으로 쓸어 우리 동네를 띄워요", "sign"], ["하차벨", "톡"]] },
+    bus: { bell: [["전광판", "왼쪽으로 쓸어 우리 동네를 띄워요", "sign"], ["하차벨", "톡"]] },
     cvs: { cat: [["자동문", "가만히 기다려요"], ["고양이", "유리창에 나타난 고양이를 톡"]] },
     tree: { bloom: [["별", "다섯 번 톡톡 두드려 떨어뜨려요", "starfall"], ["떨어진 별", "톡 눌러요"]],
       bfly: [["별", "다섯 번 톡톡 두드려 떨어뜨려요", "starfall"], ["떨어진 별", "톡 눌러 꽃을 피워요", "bloom"], ["꽃", "톡 눌러요"], ["나비", "날아다니는 나비를 톡"]],
@@ -14345,9 +14351,9 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
   const hintLeft = () => (M.hard ? 5 : HINT_PER_MAP) - (HUSED["m:" + M.id] || 0);
   function useHint(){
     audio(); const set = FOUND[M.id], th = themeOf(M.id);
-    const left = M.eggs.filter(e => !set.has(e.id)); if (!left.length){ toast("이 맵의 에그는 다 찾았어요"); return; }
+    const left = M.activeLeft ? M.activeLeft() : M.eggs.filter(e => !set.has(e.id)); if (!left.length){ toast("이 맵의 에그는 다 찾았어요"); return; }
     let id = HINTED[M.id];
-    if (!id || set.has(id)){
+    if (!id || set.has(id) || !left.some(e => e.id === id)){
       if (hintLeft() <= 0){ toast(`💡 이 맵의 힌트를 다 썼어요`); return; }
       id = left[(Math.random() * left.length) | 0].id; HINTED[M.id] = id; save("hinted", HINTED);
       HUSED["m:" + M.id] = (HUSED["m:" + M.id] || 0) + 1; save("hintUsed", HUSED);
@@ -14866,15 +14872,17 @@ const STORY = (() => {
 /* 모든 에그를 다 찾으면 엔딩 이야기 */
 function playPrologue(){
   if (playPrologue._go || localStorage.getItem(LS("prologue"))) return;
-  const busy = [...document.querySelectorAll(".overlay")].some(o => !o.classList.contains("hidden") && getComputedStyle(o).display !== "none" && getComputedStyle(o).visibility !== "hidden" && +getComputedStyle(o).opacity > 0.05);
-  if (busy || !$("#story").classList.contains("hidden")){ clearTimeout(playPrologue._t); playPrologue._t = setTimeout(playPrologue, 700); return; }
+  const busy = ["found", "gIntro"].some(id => { const o = document.getElementById(id); return o && !o.classList.contains("hidden"); });
+  if (busy || !$("#story").classList.contains("hidden")){ clearTimeout(playPrologue._t); playPrologue._t = setTimeout(playPrologue, 500); return; }
+  $("#clear").classList.add("hidden");
   playPrologue._go = true; localStorage.setItem(LS("prologue"), "1"); audio(); fanfare();
   STORY.play(() => { openTitle(true, true); setTimeout(() => { const sp = document.querySelector('#themes [data-th="spring"]'); if (sp) sp.scrollIntoView({ block: "center", behavior: "smooth" }); }, 300); setTimeout(() => toast("🌸 봄 테마부터 세상 곳곳의 에그를 찾아보세요!"), 400); }, "prologue");
 }
 function playEnding(){
   if (playEnding._go) return;
-  const busy = [...document.querySelectorAll(".overlay")].some(o => !o.classList.contains("hidden") && getComputedStyle(o).display !== "none" && getComputedStyle(o).visibility !== "hidden" && +getComputedStyle(o).opacity > 0.05);
-  if (busy || !$("#story").classList.contains("hidden")){ clearTimeout(playEnding._t); playEnding._t = setTimeout(playEnding, 700); return; }
+  const busy = ["found", "gIntro"].some(id => { const o = document.getElementById(id); return o && !o.classList.contains("hidden"); });
+  if (busy || !$("#story").classList.contains("hidden")){ clearTimeout(playEnding._t); playEnding._t = setTimeout(playEnding, 500); return; }
+  $("#clear").classList.add("hidden");
   playEnding._go = true;
   localStorage.setItem(LS("ending"), "1"); syncEndingBtn(); audio(); fanfare();
   STORY.play(() => { localStorage.setItem(LS("hardopen"), "1"); openTitle(true, true); setTimeout(() => { const lc = document.querySelector("#themes > *:last-child"); if (lc) lc.scrollIntoView({ block: "center", behavior: "smooth" }); }, 300); setTimeout(() => toast(`🎉 모든 테마를 깼어요! 🌈 「무지개 문 너머」가 열렸어요`), 400); }, "ending");
@@ -15187,7 +15195,7 @@ function findEgg(id, c, r){
   if (set.size === 7) LIFE.hidNudge(M.id);
   if (thx && !pass0 && thPass(thx)){ const nx = THEMES[THEMES.indexOf(thx) + 1]; if (nx && !nx.hard && !nx.maps.some(m => FOUND[m].size > 0)) setTimeout(() => toast(`🔓 ${thx.icon} ${thx.name} 에그를 ${Math.round(OPEN_PCT * 100)}% 찾았어요! 다음 테마 ${nx.icon} ${nx.name}이(가) 열렸어요`), 3600); }
   localStorage.setItem(LS("found." + M.id), JSON.stringify([...set]));
-  if (!M.hard && totalFound() === TOTAL_ALL && !localStorage.getItem(LS("ending"))) setTimeout(playEnding, 4200);
+  if (!M.hard && totalFound() === TOTAL_ALL && !localStorage.getItem(LS("ending"))) setTimeout(playEnding, 2400);
   if (!M.hard && themeOf(M.id).prologue && thDone(themeOf(M.id)) && !localStorage.getItem(LS("prologue"))) setTimeout(playPrologue, 4200);
   if (M.hard && set.size % 10 === 0){ const hn = set.size; setTimeout(() => LIFE.hardReward(hn), 1900); }
   { const gain = LIFE.stored() - st0; if (gain > 0) setTimeout(() => LIFE.lightGain(gain), M.eggs.length === set.size ? 5200 : 1700); }
@@ -15525,7 +15533,7 @@ function endDrag(e0){
   const dx = e.clientX - downX, dy = e.clientY - downY;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2 && LIFE.onSwipe(dx < 0 ? "left" : "right", downOwn, downX / cw, downY / ch)) return;
   if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.4 && LIFE.onSwipe(dy < 0 ? "up" : "down", downOwn, downX / cw, downY / ch)) return;
-  if (M.swipeH && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2 && M.swipeH(dx < 0 ? "left" : "right", downOwn, downX / cw, downY / ch)) return;
+  if (M.swipeH && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2 && hdirOk(dx < 0 ? "left" : "right", downOwn) && M.swipeH(dx < 0 ? "left" : "right", downOwn, downX / cw, downY / ch)) return;
   if (M.swipe && Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx) * 1.4){ M.swipe(dy < 0 ? "up" : "down", downOwn, downX / cw, downY / ch); return; }
   const circ = M.circle && !LIFE.CIRCLE_OFF.has(M.id) ? circleOf(path) : null;
   if (circ){ M.circle(circ.c, circ.r);
@@ -15541,14 +15549,16 @@ function nextMapId(){
   const i = order.indexOf(M); for (let k = 1; k < order.length; k++){ const m = order[(i + k) % order.length]; if (m !== M && FOUND[m.id].size < m.eggs.length && themeOpen(themeOf(m.id))) return m.id; } return null;
 }
 function showClear(){
-  fanfare();
   const all = totalFound() === TOTAL_ALL;
+  if (all && !M.hard && playEnding._go) return;   // 엔딩이 이미 시작됐으면 결과 카드는 건너뛰어요
+  fanfare();
   $("#clearHead").textContent = `// map_${M.no}.clear()`;
   $("#clearBig").textContent = all ? "PERFECT!" : "ALL CLEAR!";
   $("#clearMsg").textContent = all ? `모든 맵의 에그 ${TOTAL_ALL}개를 다 찾았어요 🏆` : `${M.icon} ${M.name} 맵의 에그 ${M.eggs.length}개를 모두 찾았어요 🎉`;
   $("#clearMsg").textContent += "\n" + LIFE.roomNote(M.id);
   { const th = themeOf(M.id); if (!M.hard && thDone(th)){ const nx = THEMES[THEMES.indexOf(th) + 1]; $("#clearMsg").textContent += allThemesDone() ? "\n🌈 모든 테마를 깼어요! 「무지개 문 너머」가 열렸어요" : `\n🏆 ${th.icon} ${th.name} 테마의 에그를 모두 찾았어요!`; } }
   const toEnd = all && !M.hard && !localStorage.getItem(LS("ending"));
+  if (toEnd){ clearTimeout(playEnding._t); playEnding(); return; }
   $("#clearNext").dataset.end = toEnd ? "1" : "";
   $("#clearNext").textContent = toEnd ? "엔딩 보기 ▶" : "다음 맵 ▶";
   $("#clearNext").classList.toggle("hidden", !toEnd && !nextMapId());
@@ -15587,9 +15597,26 @@ function giftHint(id){
 }
 
 /* 새로운 동작 소개 카드: 처음 나오는 동작이 있는 맵에 들어가면 예시를 보여 줘요 */
+/* 옆으로 쓸기: 물건마다 정해진 방향만 받아요 (반대로 쓸면 반응 없음) */
+const HDIR = {
+  carrot: { "울타리 문": "right" }, burrow: { "뿌리 커튼": "right" },
+  sakura: { "꼬마 기차": "right", "역 이름판": "left" }, picnic: { "민들레": "right" }, flower: { "꽃 손수레": "right" },
+  halloween: { "창문": "right" }, maple: { "계곡물": "right" }, playground: { "그네": "right" }, sportsday: { "줄다리기 줄": "right" },
+  sled: { "눈밭": "right" }, streetfood: { "붕어빵 틀": "right", "메뉴판": "left" }, icefish: { "눈사람": "right" },
+  cabin: { "빨랫줄": "right", "동화책": "left" }, studio: { "암실 문": "right" },
+  aquarium: { "게": "right" }, cathedral: { "정문": "right" }, living: { "커튼": "right" }, bath: { "샤워 커튼": "right" },
+  bedroom: { "옷장": "right", "일기장": "left" }, kitchen: { "냉장고": "right" }, mart: { "카트": "right" },
+  stationery: { "공책": "left", "팽이": "right" }, cafe: { "메뉴판": "left", "카페 문": "right" },
+  classroom: { "칠판": "right", "창문": "right" }, lab: { "진자": "right" }, board: { "카드 더미": "right" }, dungeon: { "금 간 벽": "right" },
+  subway: { "스크린도어": "right" }, bus: { "전광판": "left" }, cvs: { "음료 냉장고": "right" },
+  office: { "화이트보드": "right" }, workshop: { "컨베이어 벨트": "right", "곰 인형": "right" }, oneroom: { "택배 상자": "right", "침대": "right" }, card: { "카드": "right" },
+};
+const HDIR_KO = { left: "왼쪽으로", right: "오른쪽으로" };
+function hdirOf(own){ const T = HDIR[M.id]; if (!T || !own) return null; const nm = (NAMES[M.id] || [])[own - 1]; return (nm && T[nm]) || null; }
+function hdirOk(dir, own){ const need = hdirOf(own); return !need || need === dir; }
 const GSET = {"bunnyart":[],"carrot":["swipeH"],"burrow":["multi","fling"],"bsquare":["chain"],"tree":["fling"],"hangang":["chain"],"park":["fling","multi"],"sea":["fling","multi"],"lab":["chain","swipeH"],"card":["multi"],"santa":["chain","multi"],"alley":["chain","fling","multi"],"rooftop":["chain","fling","multi"],"hospital":["multi"],"country":["fling","multi"],"library":["chain","fling"],"ceremony":["chain","fling","multi"],"backalley":["multi"],"pixel":["chain","fling","multi"],"arcade":["fling","multi"],"desktop":["fling","multi"],"tarot":["fling","multi"],"tennis":["chain","fling","multi"],"cathedral":["chain","fling","multi","swipeH"],"opera":["fling","multi"],"studio":["fling","multi","swipeH"],"garden":[],"sakura":["swipeH"],"living":["swipeH"],"bedroom":["multi","swipeH"],"bath":["swipeH"],"kitchen":["fling","multi","swipeH"],"cafe":["fling","swipeH"],"mart":["multi","swipeH"],"stationery":["multi","swipeH"],"workshop":["multi","swipeH"],"subway":["multi","swipeH"],"camp":["multi"],"picnic":["fling","multi","swipeH"],"board":["multi","swipeH"],"dungeon":["multi","swipeH"],"dream":["fling","multi"],"glitch":["swipeH"],"maple":["fling","multi","swipeH"],"sportsday":["multi","swipeH"],"chuseok":["multi","swipeH"],"halloween":["multi","swipeH"],"sled":["multi","swipeH"],"rink":["fling","multi","swipeH"],"streetfood":["multi","swipeH"],"cabin":["multi","swipeH"],"backrooms":["fling","multi","swipeH"],"icefish":["fling","multi","swipeH"],"playground":["fling","swipeH"],"wizard":["fling","multi","swipeH"],"wonderland":["fling","multi","swipeH"],"aquarium":["multi","swipeH"],"classroom":["multi","swipeH"],"office":["chain","multi","swipeH"],"bus":["chain","multi","swipeH"],"oneroom":["chain","multi","swipeH"],"cvs":["chain","multi","swipeH"],"flower":["swipeH"],"cloudpark":["multi","chain","swipeH"],"dreamlib":["multi","swipeH"],"candy":["multi","chain","fling","swipeH"],"dreamhome":["chain","swipeH"]};
 const GINFO = {
-  swipeH: { e: "🚂", n: "옆으로 쓸기", d: "물건 위에서 손가락을 옆으로 쓱 밀어요.", fx: "쓰윽 →" },
+  swipeH: { e: "🚂", n: "옆으로 쓸기", d: "물건이 움직일 쪽으로 쓱 밀어요. 반대쪽으로 밀면 꿈쩍도 안 해요.", fx: "쓰윽 →" },
   fling: { e: "🌀", n: "빙글빙글 세게 돌리기", d: "화면 아무 데서나 손가락으로 원을 그리듯 빠르게 빙글빙글 돌려요.", fx: "빙글빙글!" },
   multi: { e: "🎁", n: "여러 번 톡톡톡", d: "어떤 물건은 빠르게 세 번 이상 연달아 눌러야 반응해요.", fx: "톡! 톡! 톡!" },
   chain: { e: "🎈", e2: "🪿", n: "이어지는 미션", d: "어떤 에그는 순서가 있어요. 앞의 동작을 하면 새로운 게 나타나요. 막히면 힌트가 지금 할 단계를 알려 줘요.", fx: "① → ②" },
@@ -15638,7 +15665,7 @@ function renderThemes(){
     return `<button type="button" class="tcard${x.hard ? " hardc" : ""}" data-th="${x.id}"><span class="ti">${x.icon}</span><span class="tn">${x.name}</span>
       <span class="tm">${x.maps.map(id => MAPBY[id].name).join(" · ")}</span><span class="tb"><i style="width:${tot ? n / tot * 100 : 0}%"></i></span><span class="tp">🥚 ${n}/${tot}</span></button>`;
   }).join("");
-  $("#themes").querySelectorAll(".tcard").forEach(el => el.onclick = () => { if (el.dataset.lock){ blip(); const lk = el.dataset.lock; if (lk === "hard") toast("🔒 모든 테마를 깨면 🌈 무지개 문이 열려요"); else { const pv = THEMES.find(t2 => t2.id === lk), [n, t] = thCount(pv), need = Math.ceil(t * OPEN_PCT - 1e-9); toast(`🔒 ${pv.icon} ${pv.name} 테마 에그를 ${need}개(${Math.round(OPEN_PCT * 100)}%) 찾으면 열려요 · 지금 ${n}개`); } return; } selTheme = el.dataset.th; blip(); showScr("map"); });
+  $("#themes").querySelectorAll(".tcard").forEach(el => el.onclick = () => { if (el.dataset.lock){ blip(); const lk = el.dataset.lock; if (lk === "hard") toast("🔒 모든 테마를 깨면 🌈 무지개 문이 열려요"); else { const pv = THEMES.find(t2 => t2.id === lk), [n, t] = thCount(pv), need = Math.ceil(t * OPEN_PCT - 1e-9); toast(`🔒 ${pv.icon} ${pv.name} 테마 에그를 ${need}개(${Math.round(OPEN_PCT * 100)}%) 찾으면 열려요 · 지금 ${n}개`); } return; } selTheme = el.dataset.th; const th0 = THEMES.find(x => x.id === selTheme); if (th0 && th0.hard && th0.maps.length === 1){ startMap(th0.maps[0]); return; } blip(); showScr("map"); });
 }
 function renderMaps(){
   const th = THEMES.find(x => x.id === selTheme) || themeOf(selected);
@@ -15683,6 +15710,7 @@ $("#start").onclick = () => {
   MUSIC.play(M.music); syncMusic();
   tone(659, 0, .08, .05); tone(988, .08, .16, .05);
   if (!localStorage.getItem(LS("tut"))){ $("#title").classList.add("hidden"); setMap("tut"); STORY.play(tutStart); } else showScr("theme");
+  if (totalFound() === TOTAL_ALL && !localStorage.getItem(LS("ending"))) setTimeout(playEnding, 600);   // 다 찾아 두고 엔딩을 못 본 경우
 };
 $("#btnSet").onclick = () => { blip(); $("#setting").classList.remove("hidden"); };
 $("#setTut").onclick = () => { blip(); $("#setting").classList.add("hidden"); tutStart(); };
