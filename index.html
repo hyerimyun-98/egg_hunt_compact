@@ -12880,7 +12880,7 @@ const LIFE = (() => {
     { id: "chick",    egg: "노란 알", nm: "병아리",     ds: "반짝이는 걸 보면 졸졸 따라가요. 제일 먼저 껍질을 깨고 나온 부지런쟁이.", eds: "처음부터 함께한 노란 알. 따뜻하게 품으면 안에서 톡톡 소리가 나요." },
     { id: "cat",      egg: "주황 알", map: "alley",   nm: "고양이",     ds: "비 오는 골목 출신. 쓰다듬어 주면 골골골 소리를 내요." },
     { id: "computer", egg: "은빛 알", map: "office", nm: "꼬마 컴퓨터", ds: "야근 사무실 구석의 옛날 컴퓨터에서 왔어요. 지뢰 찾기가 특기예요. 기분이 좋으면 화면이 초록빛으로 웃어요.", eds: "삐빅 소리가 나는 은빛 알. 껍질에 작은 화면 무늬가 있어요." },
-    { id: "dragon",   egg: "하얀 알", map: "pixel",   nm: "아기 드래곤", ds: "픽셀 성에서 왔어요. 재채기를 하면 작은 불꽃이 퐁.", eds: "만지면 살짝 따끈한 하얀 알. 픽셀 성 깃발 아래에서 왔어요." },
+    { id: "dragon",   egg: "하얀 알", map: "pixel",   nm: "아기 드래곤", ds: "픽셀 월드 결승 아치에서 왔어요. 재채기를 하면 작은 불꽃이 퐁.", eds: "만지면 살짝 따끈한 하얀 알. 결승 깃발 아래에서 왔어요." },
     { id: "person",   egg: "분홍 알", map: "opera",   nm: "꼬마 배우",   ds: "무대 조명 아래서 태어났어요. 박수 소리가 들리면 꾸벅 인사해요.", eds: "무대 조명처럼 반짝이는 분홍 알. 박수 소리에 들썩들썩해요." },
     { id: "bunny",    egg: "보라 알", map: "garden",  nm: "토끼",       ds: "부활절 정원의 주인공. 당근 앞에서는 귀가 쫑긋.", eds: "보송보송한 보라 알. 당근 냄새를 맡으면 데굴데굴 굴러가요." },
     { id: "ghost",    egg: "검은 알", map: "oneroom",   nm: "꼬마 유령",   ds: "자취방에 몰래 사는 수줍은 룸메이트. 하나도 안 무서워요. 불을 끄면 살짝 빛나요." },
@@ -13811,7 +13811,7 @@ const LIFE = (() => {
     parrot: "야자수를 흔들면 무언가 팔랑팔랑 떨어져요. 떨어진 걸 톡 잡아 보세요.",
     cat: "골목의 고양이를 살살 쓰다듬듯 톡 눌러 보세요.",
     computer: "사무실 구석 옛날 컴퓨터의 「지뢰찾기」를 빠르게 열 번 눌러 보세요.",
-    dragon: "결승 깃대를 위로 쓸어 올린 다음, 바로 성을 꾹 눌러 보세요.",
+    dragon: "결승 깃대를 위로 쓸어 깃발을 올린 다음, 바로 결승 아치를 꾹 눌러 보세요.",
     person: "조명을 끌어다 무대를 비춰 보세요. 누가 인사하러 나올지도?",
     bunny: "토끼 굴 옆에 박힌 당근을 꾹 눌러 뽑아 보세요.",
     ghost: "자취방 스위치로 불을 끈 다음, 어둠 속에서 빛나는 형체를 톡.",
@@ -14158,12 +14158,12 @@ const LIFE = (() => {
     if (X.taps.n === 3) fire("tap3", o, c, r);
   }
   const srHold = o => !!o && SRM.some(x => { if (x.map !== M.id || GOT.has(x.id)) return false; const i = srStep(x), s1 = x.seq[i]; return i > 0 && s1 && s1[0] === "hold" && s1[1] === nameOf(o); });
-  const wantsHold = o => !!o && (srHold(o) || (TR[M.id] || []).some(x => x.g === "hold" && x.n === nameOf(o)) || (M.id === "pixel" && nameOf(o) === "성") || (M.id === "grave" && nameOf(o) === "비석"));
+  const wantsHold = o => !!o && (srHold(o) || (TR[M.id] || []).some(x => x.g === "hold" && x.n === nameOf(o)) || (M.id === "pixel" && (nameOf(o) === "결승 아치" || nameOf(o) === "성")) || (M.id === "grave" && nameOf(o) === "비석"));
   function onHold(o, c, r){
     if (M.id === "grave" && nameOf(o) === "비석"){
       if (S.wolf && t - S.wolf < 12 && Math.abs(c - L.cX / cw) < 5){ tone(110, 0, 1.6, .05, "sine"); tone(116, 0, 1.6, .04, "sine"); [784, 740, 698, 659].forEach((f, i) => tone(f, .3 + i * 0.2, .3, .02, "sine")); giveHidden("ghost", c, r); return true; }
     }
-    if (M.id === "pixel" && nameOf(o) === "성"){
+    if (M.id === "pixel" && (nameOf(o) === "결승 아치" || nameOf(o) === "성")){
       if (t - X.flagT < 12){ X.flagT = -99; tone(90, 0, 1.2, .06, "sawtooth"); tone(60, .2, 1.4, .05, "sawtooth"); giveHidden("dragon", c, r); }
       else { tone(160, 0, .15, .03, "square"); }
       return true;
@@ -14171,7 +14171,7 @@ const LIFE = (() => {
     return fire("hold", o, c, r);
   }
   function onSwipe(dir, o, c, r){
-    if (M.id === "pixel" && dir === "up" && nameOf(o) === "깃대"){ X.flagT = t; tone(110, .5, .9, .05, "sawtooth"); tone(82, .7, 1.1, .05, "sawtooth"); }
+    if (M.id === "pixel" && dir === "up" && (nameOf(o) === "결승 깃대" || nameOf(o) === "깃대")){ X.flagT = t; tone(110, .5, .9, .05, "sawtooth"); tone(82, .7, 1.1, .05, "sawtooth"); }
     return fire("swipe:" + dir, o, c, r);
   }
   function onShake(o, c, r){
@@ -15195,7 +15195,6 @@ function findEgg(id, c, r){
   if (thx && !pass0 && thPass(thx)){ const nx = THEMES[THEMES.indexOf(thx) + 1]; if (nx && !nx.hard && !nx.maps.some(m => FOUND[m].size > 0)) setTimeout(() => toast(`🔓 ${thx.icon} ${thx.name} 에그를 ${Math.round(OPEN_PCT * 100)}% 찾았어요! 다음 테마 ${nx.icon} ${nx.name}이(가) 열렸어요`), 3600); }
   localStorage.setItem(LS("found." + M.id), JSON.stringify([...set]));
   if (!M.hard && totalFound() === TOTAL_ALL && !localStorage.getItem(LS("ending"))) setTimeout(playEnding, 2400);
-  if (!M.hard && themeOf(M.id).prologue && thDone(themeOf(M.id)) && !localStorage.getItem(LS("prologue"))) setTimeout(playPrologue, 4200);
   if (M.hard && set.size % 10 === 0){ const hn = set.size; setTimeout(() => LIFE.hardReward(hn), 1900); }
   { const gain = LIFE.stored() - st0; if (gain > 0) setTimeout(() => LIFE.lightGain(gain), M.eggs.length === set.size ? 5200 : 1700); }
   $("#eggName").textContent = `${e.icon} ${e.name}`;
@@ -15544,7 +15543,7 @@ cv.addEventListener("pointerup", endDrag);
 cv.addEventListener("pointercancel", () => { dragging = false; holding = false; dragObj = 0; cv.classList.remove("drag"); });
 
 function nextMapId(){
-  const th = themeOf(M.id), order = [...th.maps.map(id => MAPBY[id]), ...MAPS];
+  const th = themeOf(M.id), ti = THEMES.indexOf(th), order = [...THEMES.slice(ti).concat(THEMES.slice(0, ti)).flatMap(t2 => t2.maps.map(id => MAPBY[id])), ...MAPS];
   const i = order.indexOf(M); for (let k = 1; k < order.length; k++){ const m = order[(i + k) % order.length]; if (m !== M && FOUND[m.id].size < m.eggs.length && themeOpen(themeOf(m.id))) return m.id; } return null;
 }
 function showClear(){
@@ -15559,7 +15558,9 @@ function showClear(){
   const toEnd = all && !M.hard && !localStorage.getItem(LS("ending"));
   if (toEnd){ clearTimeout(playEnding._t); playEnding(); return; }
   $("#clearNext").dataset.end = toEnd ? "1" : "";
-  $("#clearNext").textContent = toEnd ? "엔딩 보기 ▶" : "다음 맵 ▶";
+  const nxId = nextMapId(), nxTh = nxId && themeOf(nxId), curTh = themeOf(M.id);
+  $("#clearNext").textContent = nxTh && nxTh !== curTh && thDone(curTh) ? `${nxTh.icon} ${nxTh.name}${((c) => { const j = (c - 0xAC00) % 28; return c >= 0xAC00 && c <= 0xD7A3 && j && j !== 8 ? "으로" : "로"; })(nxTh.name.charCodeAt(nxTh.name.length - 1))} 가기 ▶` : "다음 맵 ▶";
+  if (curTh.prologue && thDone(curTh)) $("#clearMsg").textContent += "\n🐰 나머지 에그는 바람을 타고 계절 너머로 굴러갔대요. 막히면 💡 힌트를 눌러 보세요!";
   $("#clearNext").classList.toggle("hidden", !toEnd && !nextMapId());
   $("#clear").classList.remove("hidden");
 }
