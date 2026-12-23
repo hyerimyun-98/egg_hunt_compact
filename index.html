@@ -89,7 +89,7 @@
   #egg .c{font:10px var(--pixel);color:#8fd8a8;margin-top:9px}
 
   #toast{position:fixed;left:50%;bottom:calc(70px + var(--sab));transform:translate(-50%,10px);background:rgba(12,24,18,.92);color:#eaffef;
-    border:1px solid rgba(140,255,170,.3);padding:9px 15px;border-radius:999px;font:13px var(--kr);opacity:0;transition:.3s;pointer-events:none;z-index:30;white-space:nowrap}
+    border:1px solid rgba(140,255,170,.3);padding:9px 15px;border-radius:18px;font:13px var(--kr);opacity:0;transition:.3s;pointer-events:none;z-index:30;white-space:normal;width:max-content;max-width:min(90vw,520px);text-align:center;line-height:1.45}
   #toast.on{opacity:1;transform:translate(-50%,0)}
 
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px;
@@ -750,7 +750,7 @@ const lerp = (a, b, u) => a + (b - a) * u;
 const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
 const hash = (a, b, c) => { const x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); };
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
-function toast(text){ const el = $("#toast"); el.textContent = text; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), 2000); }
+function toast(text){ const el = $("#toast"); el.textContent = text; el.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("on"), Math.max(2000, String(text).length * 75)); }
 const LIGHT_ON  = ["#ff5a6e","#ffd34d","#62c6ff","#ff8ae2","#ffffff","#ffa14d"];
 const FW = ["#ffd34d","#ff5a6e","#62c6ff","#ff8ae2","#9dffb0","#ffffff"];
 
@@ -936,10 +936,15 @@ function silentWav(){
   v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
   return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
 }
+// 🎧 다른 앱 음악과 함께 듣기: 켜면 유튜브 뮤직 같은 다른 음악을 멈추지 않고 게임 소리를 그 위에 살짝 섞어요
+//    (대신 아이폰 무음 모드에서는 게임 소리가 안 나요)
+function mixOn(){ return true; }   // 늘 섞어요: 다른 앱에서 나오던 음악을 끊지 않아요
 function audio(){
-  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+  const mix = mixOn();
+  try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (_) {}
   if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(_){} }
   if (AC && AC.state !== "running") AC.resume().catch(() => {});
+  if (mix){ if (unlockEl && !unlockEl.paused) unlockEl.pause(); return; }   // 소리 길을 독차지하는 무음 재생은 하지 않아요
   if (!unlockEl){ try { unlockEl = new Audio(silentWav()); unlockEl.loop = true; unlockEl.setAttribute("playsinline", ""); unlockEl.volume = 0.01; } catch (_) {} }
   if (unlockEl && unlockEl.paused) unlockEl.play().catch(() => {});
 }
@@ -5434,7 +5439,7 @@ const TENNIS = (() => {
     bg: "linear-gradient(180deg, #04060e 0%, #0b1020 38%, #161c36 56%, #0d1e1a 64%, #07120d 100%)",
     eggs: [
       { id: "serve",  icon: "🎾", name: "서브",            desc: "내 선수를 위로 쓸어 서브를 넣었어요" },
-      { id: "ace",    icon: "⚡", name: "에이스!",         desc: "서브한 공이 날아갈 때 톡 잡아 에이스" },
+      { id: "ace",    icon: "⚡", name: "에이스!",         desc: "날아다니는 공을 톡 잡아 에이스" },
       { id: "net",    icon: "🥅", name: "렛!",             desc: "네트를 두 번 톡톡, 공이 걸렸어요" },
       { id: "chair",  icon: "🪑", name: "조용히 해 주세요",  desc: "심판석을 꾹 눌렀더니 다들 조용" },
       { id: "boy",    icon: "🧢", name: "공 줍는 꼬마",     desc: "코트의 공을 끌어다 꼬마에게 건넸어요" },
@@ -5484,7 +5489,7 @@ const TENNIS = (() => {
     idle(s){ if (s > 12 && !S.pigeon) S.pigeon = t; },
     tap(own, c, r){
       switch (own){
-        case O.FLY: if (S.fly && !S.ace){ S.ace = t; S.score++; findEgg("ace", c, r); burst(c, r, 14, 10, "*+", ["#e8ff5a", "#ffffff"]); tone(1400, 0, .08, .04, "square"); } break;
+        case O.FLY: if (!S.ace){ S.ace = t; S.score++; findEgg("ace", c, r); burst(c, r, 14, 10, "*+", ["#e8ff5a", "#ffffff"]); tone(1400, 0, .08, .04, "square"); } break;
         case O.MACH:
           tone(rand(300, 500), 0, .05, .03, "square");
           if (!S.mach && recentTaps("mach", 3) >= 6){ S.mach = t; findEgg("mach", L.machC + 3, L.machR); }
@@ -5565,7 +5570,8 @@ const TENNIS = (() => {
       const serving = S.fly && t - S.fly.t0 < 0.4;
       sprite(serving ? ME_SERVE : meHit ? ["  o  ", " /|\\ ", " / \\="] : ME, meX, L.meR, -30, (chh, rr) => rr === 0 ? "#ffd9c0" : chh === "=" ? "#ffe680" : "#ffffff", O.ME);
       if (rally){ const bc = lerp(meX + 4, farX + 1, k2), br = lerp(L.meR - 1, L.farR, k2) - Math.sin(k2 * Math.PI) * 5;
-        put(bc, br, 900, "o", "#e8ff5a", 0, 1); put(bc, lerp(L.meR + 2, L.farR + 2, k2), -35, ".", "rgba(0,0,30,.45)");
+        if (!S.ace) for (let dy = -2; dy <= 2; dy++) for (let dx = -3; dx <= 3; dx++) pad(bc + dx, br + dy, O.FLY);
+        put(bc, br, 900, "o", "#e8ff5a", S.ace ? 0 : O.FLY, 1); put(bc, lerp(L.meR + 2, L.farR + 2, k2), -35, ".", "rgba(0,0,30,.45)");
         if (!S._rh || S._rh !== ((t / (RP / 2)) | 0)){ S._rh = (t / (RP / 2)) | 0; tone(ph < 0.25 || ph > 0.75 ? 520 : 440, 0, .03, .006, "square"); } }
       if (S.fly){ const u = ((t - S.fly.t0) / 1.8) % 2, k = u < 1 ? u : 2 - u;
         const bc = lerp(L.meC + 4, L.farC + 1, k), br = lerp(L.meR - 1, L.farR, k) - Math.sin(k * Math.PI) * 6;
@@ -5581,7 +5587,11 @@ const TENNIS = (() => {
       for (let k = 0; k < 6; k++){ P3(0, -0.6 - k * 0.15, 0, L.rX, L.rY, L.rR, 0.2); put(PX / cw, PY / ch, -30, "|", "#3a2a1a", O.RACKET); }
       if (S.racketFound && t < S.racket) text(L.rX / cw - 3, L.rY / ch - L.rR / ch - 2, -29, Math.sin(angle) > 0 ? " UP " : "DOWN", "#ffffff", O.RACKET, 1);
       // 비둘기
-      if (S.pigeon){ const u = Math.min(1, (t - S.pigeon) / 3); sprite(u < 1 ? ["\\v/"] : ["(o>", "/_)"], lerp(cols, mid + 8, u), lerp(2, L.netR + 3, u), -28, "#5a6478", O.PIGEON, S.pigeonFound ? 1 : 0); }
+      if (S.pigeon){ const u = Math.min(1, (t - S.pigeon) / 3), px0 = lerp(cols, mid + 8, u), py0 = lerp(2, L.netR + 3, u);
+        // 밝은 회색 비둘기 · 주황 부리 · 앉으면 고개를 까딱 (파란 코트에서도 잘 보이게)
+        const bob = u >= 1 && ((t * 2) | 0) % 2;
+        sprite(u < 1 ? [((t * 8) | 0) % 2 ? "\\v/" : "-v-"] : [bob ? " (o>" : " (o>", "//__)", " ^ ^ "], px0 - (bob ? 1 : 0), py0 - (u < 1 ? 0 : 1), -28, (chh) => chh === ">" ? "#ffb34d" : chh === "o" ? "#3a3a4a" : chh === "^" ? "#ff8a6a" : "#f0f4ff", O.PIGEON, 1);
+        if (u >= 1 && !S.pigeonFound) for (let r = py0 - 2; r <= py0 + 2; r++) for (let c = px0 - 2; c <= px0 + 5; c++) pad(c, r, O.PIGEON); }
       // 소나기
       if (rain) for (let k = 0; k < cols * 2; k++){ const x = hash(k, 1, 7) * cols, y = (hash(k, 2, 7) * rows + t * 30) % rows; put(x, y, 900, "|", "rgba(220,230,250,.55)", -1); }
     },
@@ -10171,7 +10181,10 @@ const ICEFISH = (() => {
         if (S.ramen) for (let k = 0; k < 3; k++) put(L.rmC + 1 + k * 2, L.rmR - 3 - ((t * 2 + k) % 3), -59, "~", "rgba(255,255,255,.55)", 0, 1); }
       // 눈사람
       { const d = S.snowman ? (S.smDir || 1) : 0;
-        sprite([d < 0 ? " (o. )" : d > 0 ? " ( .o)" : " (o.o)", " (   ) ", "(  :  )", "(_____)"], L.smC, L.smR - 4, -62, (ch2) => ch2 === "o" ? "#2a2a2a" : ch2 === "." ? "#ff8a3a" : "#f4f8ff", O.SNOWMAN);
+        const tw = S.snowman ? Math.min(1, (t - S.snowman) / 0.25) : 0;   // 휙! 고개가 돌아가요
+        sprite([d < 0 ? "<o  ) " : d > 0 ? " (  o>" : " (o.o)"], L.smC + (d && tw >= 1 ? d : 0), L.smR - 4, -62, (ch2) => ch2 === "o" ? "#9aa8c8" : ch2 === "." || ch2 === "<" || ch2 === ">" ? "#ff8a3a" : "#f4f8ff", O.SNOWMAN, S.snowman && t - S.snowman < 0.8 ? 1 : 0);
+        if (S.snowman && t - S.snowman < 0.7) text(L.smC + (d > 0 ? 7 : -3), L.smR - 5, -61, d > 0 ? "휙" : "휙", "#cfe8ff", 0, 1);
+        sprite([" (   ) ", "(  :  )", "(_____)"], L.smC, L.smR - 3, -62, (ch2) => ch2 === ":" ? "#9aa8c8" : "#f4f8ff", O.SNOWMAN);
         hline(L.smC + 1, L.smC + 6, L.smR - 2, -61.5, "=", "#ff5a7a", O.SNOWMAN); }
       // 눈더미
       text(Math.round(vis * 0.9), G - 1, -63, "_.--._", "#e8f0ff", O.PILE);
@@ -12965,14 +12978,14 @@ const LIFE = (() => {
   const SRM = [
     { id: "aurora",    map: "tree",   seq: [["tap3", "별"], ["hold", "달"]], hosts: ["card", "santa", "sled", "workshop"],
       note: "크리스마스 트리 꼭대기 별에게 세 번 인사한 다음, 달을 꼭 안아 줘. 별과 달이 함께 하늘빛 망토를 짜 준대." },
-    { id: "goldgoose", map: "ceremony",  seq: [["dtap", "거위"], ["dtap", "꽃다발"], ["hold", "거위"]], hosts: ["classroom", "lab", "library"],
-      note: "졸업식에 놀러 온 거위는 천천히 친해져야 해. 거위에게 두 번 인사하고, 꽃다발을 두 번 흔들어 축하해 준 다음… 거위를 꼭 안아 줘." },
+    { id: "goldgoose", map: "ceremony",  seq: [["dtap", "거위"], ["hold", "거위"]], hosts: ["classroom", "lab", "library"],
+      note: "졸업식 풍선을 꾹 잡고 있으면 학사모 쓴 거위들이 나타나. 거위에게 두 번 인사하고, 꼭 안아 줘."},
     { id: "tiara",     map: "opera",  seq: [["tap3", "객석"], ["shake", "샹들리에"]], hosts: ["cathedral", "studio", "tennis", "cafe"],
       note: "공연이 끝나면 객석에서 박수를 세 번 쳐 줘. 그 박수 소리에 샹들리에가 흔들리면… 반짝이는 무언가가 떨어진대." },
     { id: "galaxybg",  map: "camp",   seq: [["swipe:down", "모닥불"], ["hold", "밤하늘"]], hosts: ["park", "sea", "country", "picnic"],
       note: "캠핑장의 불을 꺼야 은하수가 보여. 모닥불을 아래로 덮은 다음, 밤하늘을 오래오래 올려다봐." },
-    { id: "rainbow",   map: "sea",    seq: [["tap3", "등대 문"], ["dtap", "배"], ["hold", "등대"]], hosts: ["hangang", "rooftop", "camp", "flower"],
-      note: "등대지기를 만나려면 문을 세 번 두드려. 그리고 배에게 신호를 두 번 보낸 다음, 등대를 꼭 안고 기다리면 일곱 빛깔 선물이 내려온대." },
+    { id: "rainbow",   map: "sea",    seq: [["tap3", "등대 문"], ["hold", "등대"]], hosts: ["hangang", "rooftop", "camp", "flower"],
+      note: "등대지기를 만나려면 문을 세 번 두드려. 그다음 등대를 꼭 안고 기다리면 일곱 빛깔 선물이 내려온대." },
     { id: "redmoon",   map: "streetfood", seq: [["tap3", "호떡"], ["tap3", "군밤 팬"]], hosts: ["sled", "icefish", "cabin", "bus"],
       note: "포장마차의 호떡을 세 번 톡톡톡, 그다음 군밤 팬을 세 번 두드려 봐. 달콤한 답장이 올지도 몰라." },
   ];
@@ -13710,10 +13723,11 @@ const LIFE = (() => {
       const itemBtn = (it, gr) => {
         const ok = GOT.has(it.id), on = ok && (WEAR[it.kind] === it.id || (it.kind === "st" && WEAR.st.includes(it.id)));
         const b = document.createElement("div"); b.className = "dit r" + it.rare + (ok ? (on ? " on" : "") : " lock");
-        const how = it.sr ? (NOTES.has(it.id) ? "🗒 쪽지 다시 보기" : "✦ 숨은 미션") : it.hr ? `🌈 무지개 문 너머 ${it.hr}개` : KIND[it.kind];
+        const how = it.sr ? (NOTES.has(it.id) ? "🗒 쪽지 다시 보기" : "✦ 숨은 미션 · 눌러 봐요") : it.hr ? `🌈 무지개 문 너머 ${it.hr}개` : KIND[it.kind];
         b.appendChild(thumb(it.px, !ok)); b.insertAdjacentHTML("beforeend", `<span class="rs">${RSTAR[it.rare]}</span>${ok ? it.name : "???"}<small>${ok ? `${RN[it.rare]} · ${KIND[it.kind]} · ✦${RLIGHT[it.rare]}` : how}</small>`);
         if (ok) b.onclick = () => { if (it.kind === "room"){ TAB = "room"; blip(); renderDeco(); return; } wearToggle(it); blip(); renderDeco(); renderTitle(); };
         else if (it.sr && NOTES.has(it.id)){ b.classList.add("hasnote"); b.onclick = () => { blip(); showNote(it.id); }; }
+        else { b.onclick = () => { blip(); toast(lockHint(it)); }; }
         gr.appendChild(b);
       };
       for (const it of DECOR) itemBtn(it, g2);
@@ -13989,6 +14003,15 @@ const LIFE = (() => {
     // 얻은 아이템은 자동으로 입히지 않아요 (옷장에서 직접 골라 입혀요)
     setTimeout(() => showFound("item", id), 350);
   }
+  // 아직 못 얻은 아이템을 누르면 어디서 얻는지 알려 줘요
+  function lockHint(it){
+    const nm = id => (MAPBY[id] && MAPBY[id].name) || id;
+    if (it.sr){ const m = SRM.find(x => x.id === it.id); return m ? `🗒 쪽지가 ${m.hosts.map(nm).join(" · ")} 맵 어딘가에 떨어져 있어요. 다 깬 맵엔 꼭 있어요` : "✦ 숨은 미션"; }
+    if (it.hr) return `🌈 무지개 문 너머에서 에그 ${it.hr}개를 찾으면 생겨요`;
+    if (it.play) return `🥚 알과 놀다 보면 생겨요 · ${it.hint || ""}`;
+    if (it.map) return `🎁 ${nm(it.map)} 맵 어딘가에 숨어 있어요`;
+    return "???";
+  }
   function showNote(id){ NOTES.add(id); localStorage.setItem("eggc.notes", JSON.stringify([...NOTES])); showFound("note", id); if (!$("#deco").classList.contains("hidden")) renderDeco(); }
   const HLOG = {
     10: ["에그 헌터 일지 · 1쪽", "부활절 숨바꼭질 규칙\n1. 에그는 아무 데나 숨긴다\n2. 찾으면 알이 자란다\n3. 어른이 돼도 절대 까먹지 않기!", () => `— ▒살 ${NMX(0)}  (크레파스가 번져서 읽을 수 없어요)`],
@@ -14103,7 +14126,7 @@ const LIFE = (() => {
   function reset(){ X = { taps: { o: 0, n: 0, t: 0 }, hold: null, mine: 0, mineT: 0, flagT: -99, spot: null, spotHome: null, shadow: 0, feather: null, palmShake: 0, note: null };
     // 가끔 맵 구석에 쪽지가 떨어져 있어요 (초레어 힌트)
     const cand = (typeof M !== "undefined" && M && M.id) ? SRM.filter(x => x.hosts.includes(M.id) && !NOTES.has(x.id) && !GOT.has(x.id)) : [];
-    if (!window.EPI && cand.length && (Math.random() < 0.45 || window.__forceNote)) X.note = { id: cand[(Math.random() * cand.length) | 0].id, spot: null };
+    if (!window.EPI && cand.length && (Math.random() < 0.45 || window.__forceNote || (FOUND[M.id] && MAPBY[M.id] && FOUND[M.id].size >= MAPBY[M.id].eggs.length))) X.note = { id: cand[(Math.random() * cand.length) | 0].id, spot: null };
     // 들어올 때 가끔 혼잣말
     if (!window.EPI && typeof M !== "undefined" && M && Math.random() < 0.4){ const mid = M.id, line = KID.has(mid) ? ["…마음이 따뜻해져", "…어디선가 웃음소리가 들린 것 같아", "…조용하고 포근해"][(Math.random() * 3) | 0] : WORK.has(mid) ? ["…시계 소리가 유난히 크네", "…형광등이 깜빡여", "…공기가 조금 무거워"][(Math.random() * 3) | 0] : null; if (line) setTimeout(() => { if (M.id === mid && !window.EPI) toast(line); }, 1400); } }
   reset();
@@ -14245,6 +14268,9 @@ const LIFE = (() => {
       outer: for (let r = r0; r >= r1; r--) for (let c = c0 + ((r * 7) % 9); c < c1; c += 4){
         let ok = true; for (let k = -1; k < 4 && ok; k++) for (const dr of [-1, 0]){ const i = (r + dr) * cols + c + k; if (owner[i] || depth[i] > -85) ok = false; }
         if (ok){ X.note.spot = { c, r }; break outer; } }
+      if (!X.note.spot) outer2: for (let r = rows - 2; r >= 3; r--) for (let c = 2; c < cols - 5; c += 2){   // 자리가 없으면 더 넓게 찾아요
+        let ok = true; for (let k = -1; k < 4 && ok; k++) for (const dr of [-1, 0]){ if (owner[(r + dr) * cols + c + k]) ok = false; }
+        if (ok){ X.note.spot = { c, r }; break outer2; } }
       if (!X.note.spot){ X.note = null; return; }
     }
     const { c, r } = X.note.spot, blink = ((t * 2) | 0) % 4 === 0;
@@ -14321,7 +14347,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
     country: { dog: [["할머니 집", "톡톡톡 두드린 뒤, 달려온 강아지를 톡"]] },
     library: { cat: [["책장", "꾹 누르고 기다려요"], ["고양이", "책장 위를 걷는 고양이를 톡"]] },
     pixel: { bird: [["구름", "꾹 누르고 기다려요"], ["새", "날아온 새를 톡"]], oneup: [["하트", "톡톡톡 세 번"]] },
-    tennis: { pigeon: [["벤치", "톡톡톡 세 번 두드려요"], ["비둘기", "내려앉으면 톡"]], cloud: [["구름", "꾹 눌러 붙잡아요"]], ace: [["내 선수", "위로 쓸어 서브해요"], ["날아가는 공", "날아가는 공을 톡"]] },
+    tennis: { pigeon: [["벤치", "톡톡톡 세 번 두드려요"], ["비둘기", "내려앉으면 톡"]], cloud: [["구름", "꾹 눌러 붙잡아요"]] },
     cathedral: { dove: [["장미창", "꾹 누르고 기다려요"], ["비둘기", "날아든 비둘기를 톡"]], choir: [["성가대석", "꾹 누르고 있어요"]] },
     horror: { clock: [["시계", "꾹 누르고 있어요"]] }, arcade: { boss: [["보스", "세 번 연속 톡톡톡"]], tilt: [["오락기", "오락기 위에서 흔들어요"]] },
     backalley: { cctv: [["CCTV", "꾹 누르고 있어요"]] }, opera: { mask: [["가면", "꾹 누르고 있어요"]] },
@@ -15283,6 +15309,8 @@ function frame(now){
     HP.own = holdOwn; HP.p = Math.min(1, (performance.now() - holdStart) / 1000 / M.holds[holdOwn]);
     if (HP.p >= 1 && !holdFired){ holdFired = true; M.onHold(holdOwn); }
   }
+  // 창(도감 · 맵 · 설정 · 방 · 팝업)이 떠 있거나 앱이 뒤로 가 있으면 기다린 시간으로 치지 않아요
+  if (document.hidden || [...document.querySelectorAll(".overlay, #hroom, #story")].some(o => !o.classList.contains("hidden") && o.id !== "egg")) lastInput = performance.now();
   IDLE = (performance.now() - lastInput) / 1000;
   if (M.idle && !LIFE.IDLE_OFF.has(M.id) && !window.CRED && !document.body.classList.contains("titling")) M.idle(IDLE);
   M.step(dt);
@@ -15514,7 +15542,8 @@ function endDrag(e0){
   dragging = false; holding = false; cv.classList.remove("drag");
   lastInput = performance.now();
   if (dragObj >= 900){ const o = dragObj; dragObj = 0; LIFE.drop(o, e.clientX / cw, e.clientY / ch - LIFT()); return; }
-  if (dragObj){ const o = dragObj; dragObj = 0; M.drop(o, e.clientX / cw, e.clientY / ch - LIFT()); return; }
+  if (dragObj){ const o = dragObj; dragObj = 0; if (moved < 10 && !holdFired) LIFE.onTap(o, e.clientX / cw, e.clientY / ch);   // 끌 수 있는 물건도 톡 누르면 숨은 미션에 쳐요
+    M.drop(o, e.clientX / cw, e.clientY / ch - LIFT()); return; }
   if (performance.now() - lastT > 120) vel = Math.sign(vel) * Math.min(Math.abs(vel), 1);
   if (moved < 10){
     if (holdFired) return;
