@@ -412,6 +412,33 @@
   .map.lock{cursor:default;opacity:.45}
   .map.lock .nm{color:#7d8b84}
   .map.lock .pg{font-size:11px}
+
+  /* ── 밤하늘 섬 지도 ── */
+  .themes.isl{display:block !important;position:relative;margin:10px -6px 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;border-radius:6px;
+    background:linear-gradient(180deg,#0c0a26 0%,#1a1640 55%,#2a1e4e 100%);box-shadow:inset 0 0 0 2px #2a2450}
+  .iwrap{position:relative}
+  .isky,.isl .wpath{position:absolute;left:0;top:0;pointer-events:none}
+  .isle{position:absolute;transform:translate(-50%,0);width:120px;text-align:center;cursor:pointer;font-family:var(--kr);z-index:2}
+  .isle .iart{font:11px/12px var(--mono);margin:0 auto -1px;height:50px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;white-space:pre;text-align:left;text-shadow:0 0 6px rgba(0,0,0,.6)}
+  .isle .ibase{width:120px;height:52px;image-rendering:pixelated;display:block;margin:0 auto;animation:ifloat 3.2s ease-in-out infinite}
+  .isle:nth-child(2n) .ibase{animation-delay:-1.6s}
+  @keyframes ifloat{50%{transform:translateY(-4px)}}
+  .isle .iname{font-size:12px;color:#eae4ff;margin-top:6px;white-space:nowrap} .isle .isub{font:10px var(--mono);color:#b9a6e8;margin-top:2px;white-space:nowrap}
+  .isle .isub .wb{display:inline-flex;margin:0;padding:0;background:none} .iclr{font:8px var(--pixel);color:#2a1c00;background:#ffd34d;padding:2px 3px 1px;margin-left:4px}
+  .isle .iart span{display:block;white-space:pre;text-align:left} .isle.st-lock .iart{filter:grayscale(1) brightness(.5)} .isle.st-lock .iname{color:#8a80b0}
+  .isle.st-door .iart{filter:grayscale(.5) brightness(.75)} .isle.st-door.st-open .iart{filter:none;animation:irb 2s linear infinite}
+  @keyframes irb{to{filter:hue-rotate(360deg)}}
+  .isle.st-done .iname{color:#ffe58a}
+  .isle.on .iname{color:#fff;text-shadow:0 0 8px #ffd34d}
+  .isle:hover,.isle:focus-visible{outline:none} .isle:hover .ibase,.isle:focus-visible .ibase{filter:brightness(1.25)}
+  .ibub{position:absolute;transform:translate(-50%,0);width:76px;text-align:center;cursor:pointer;z-index:3;font-family:var(--kr)}
+  .ibb{width:30px;height:30px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font:12px var(--pixel);
+    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0 12%,rgba(255,158,240,.28) 13% 60%,rgba(255,158,240,.5) 61%);box-shadow:0 0 10px rgba(255,158,240,.45);color:#fff;animation:ibob 2.6s ease-in-out infinite}
+  .ibub.lock .ibb{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35) 0 12%,rgba(140,120,200,.18) 13% 60%,rgba(140,120,200,.35) 61%);box-shadow:none;color:#b9a6e8}
+  .ibl{font-size:10px;color:#ffc8f0;margin-top:3px;white-space:nowrap} .ibub.lock .ibl{color:#8a80b0}
+  @keyframes ibob{50%{transform:translateY(-5px)}}
+  .ibub.reveal .ibb{animation:ibrev 2.2s steps(8) both} @keyframes ibrev{0%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.3);box-shadow:0 0 24px 8px rgba(255,158,240,.7)}100%{transform:scale(1)}}
+  .isl .weg{position:absolute;width:32px;height:32px;image-rendering:pixelated;z-index:4;pointer-events:none;animation:ibob 2s ease-in-out infinite}
   /* ── 도트 월드맵 ── */
   .themes.wmap{display:block !important;position:relative;margin:12px 0 4px}
   .maps.wlist{display:flex;flex-direction:column;gap:12px;margin:14px 0 4px;padding:0 6px}
@@ -16618,49 +16645,81 @@ function pxIcon(e, n){
 }
 function renderThemes(){
   $("#hello").textContent = `HELLO, ${NAME}!` + (localStorage.getItem(LS("trueend")) ? "  ★ 원조 에그 헌터" : "");
-  // ── 도트 월드맵: 테마가 구불구불한 길 위에, 알을 찾으면 생기는 보너스 맵은 길 옆 샛길에 ──
-  const land = document.body.classList.contains("land"), per = land ? 5 : 3, TH = THEMES, rowsN = Math.ceil(TH.length / per), RH = land ? 112 : 128;
+  // ── 밤하늘 섬 지도: 테마 섬들이 별 점선으로 이어지고, 친구 알로 생기는 보너스 맵은 섬 위아래의 분홍 비눗방울 ──
+  const TH = THEMES, land = document.body.classList.contains("land"), SP = land ? 150 : 140, H0 = 340;
   const cur = (() => { const t0 = themeOf(selected); if (themeOpen(t0) && !t0.hard) return t0.id; const op = TH.filter(x => !x.hard && themeOpen(x)); return (op.find(x => !thDone(x)) || op[op.length - 1] || TH[0]).id; })();
-  const P = TH.map((x, k) => { const r = Math.floor(k / per), c = k % per, cc = r % 2 ? per - 1 - c : c; return { x: (cc + 0.5) / per * 100, y: 58 + r * RH, r }; });
+  const P = TH.map((x, k) => ({ x: 80 + k * SP, y: Math.round(150 + Math.sin(k * 1.25 + 0.6) * 24) }));
   const bars = (a, b) => { const n = b ? Math.round(a / b * 10) : 0; return `<span class="wb">${"<i class=on></i>".repeat(n)}${"<i></i>".repeat(10 - n)}</span>`; };
-  let html = `<svg class="wpath" aria-hidden="true"></svg>`, bonusSpots = [];
+  let html = `<canvas class="isky" aria-hidden="true"></canvas><svg class="wpath" aria-hidden="true"></svg>`, bonus = [];
   TH.forEach((x, k) => {
-    const p = P[k], pos = `left:${p.x}%;top:${p.y}px`;
+    const p = P[k], pos = `left:${p.x}px;top:${p.y - 50}px`, L = ISL_ART[x.id] || ISL_ART.village;
     const n = x.maps.reduce((a, id) => a + (MAPBY[id].bonus ? 0 : FOUND[id].size), 0), tot = x.maps.reduce((a, id) => a + (MAPBY[id].bonus ? 0 : MAPBY[id].eggs.length), 0);
-    if (x.hard && !hardOpen()){ const dn = TH.filter(t2 => !t2.hard && thDone(t2)).length, all = TH.filter(t2 => !t2.hard).length;
-      html += `<div class="wn tw st-door" style="${pos}" data-th="${x.id}" data-lock="hard" role="button" tabindex="0" aria-label="무지개 문 너머, 잠김"><div class="wt"><span class="wic">🌈</span><span class="wlk">🔒</span></div><div class="wl">무지개 문 너머</div><div class="wsub">테마 ${dn}/${all}</div></div>`; return; }
-    if (!x.hard && !themeOpen(x)){ const pv = TH[k - 1];
-      html += `<div class="wn tw st-lock" style="${pos}" data-th="${x.id}" data-lock="${pv.id}" role="button" tabindex="0" aria-label="${x.name}, 잠김"><div class="wt"><span class="wic">${pxIcon(x.icon)}</span><span class="wlk">🔒</span></div><div class="wl">${x.name}</div><div class="wsub">${pv.icon} ${Math.floor(thPct(pv) * 100)}% / ${Math.round(OPEN_PCT * 100)}%</div></div>`; return; }
-    const done = !x.hard && thDone(x), st = x.hard ? "st-door open" : done ? "st-done" : n ? "st-go" : "st-new";
-    html += `<div class="wn tw ${st}${x.id === cur ? " on" : ""}" style="${pos}" data-th="${x.id}" role="button" tabindex="0" aria-label="${x.name} ${n}/${tot}"><div class="wt"><span class="wic">${pxIcon(x.icon)}</span>${done ? `<span class="wfl">CLEAR</span>` : ""}</div><div class="wl">${x.name}</div>${x.hard ? `<div class="wsub">🌈 하드 모드</div>` : bars(n, tot)}</div>`;
-    // 이 테마의 보너스 맵 (친구 알을 찾으면 🔒 로 나타나요)
-    x.maps.map(id => MAPBY[id]).filter(m => m.bonus && mapSeen(m)).forEach((m, q) => bonusSpots.push({ m, k, q }));
+    let st, sub, lock = "";
+    if (x.hard && !hardOpen()){ const dn = TH.filter(t2 => !t2.hard && thDone(t2)).length, all = TH.filter(t2 => !t2.hard).length; st = "lock door"; lock = "hard"; sub = `테마 ${dn}/${all}`; }
+    else if (!x.hard && !themeOpen(x)){ const pv = TH[k - 1]; st = "lock"; lock = pv.id; sub = `${pv.name} ${Math.floor(thPct(pv) * 100)}% / ${Math.round(OPEN_PCT * 100)}%`; }
+    else { const done = !x.hard && thDone(x); st = x.hard ? "door open" : done ? "done" : n ? "go" : "new"; sub = x.hard ? "" : bars(n, tot) + (done ? `<span class="iclr">CLEAR</span>` : ""); }
+    html += `<div class="isle tw st-${st.split(" ").join(" st-")}${x.id === cur ? " on" : ""}" style="${pos}" data-th="${x.id}"${lock ? ` data-lock="${lock}"` : ""} role="button" tabindex="0" aria-label="${x.name}${lock ? ", 잠김" : ""}">
+      <pre class="iart"><span>${L}</span></pre><canvas class="ibase" width="60" height="26"></canvas><div class="iname">${x.name}</div><div class="isub">${sub}</div></div>`;
+    x.maps.map(id => MAPBY[id]).filter(m => m.bonus && mapSeen(m)).forEach((m, q) => bonus.push({ m, k, q }));
   });
   let rv = []; try { rv = JSON.parse(localStorage.getItem(LS("freveal")) || "[]"); } catch (_){}
-  const freshB = bonusSpots.filter(b => !rv.includes(b.m.id)).map(b => b.m.id);
-  bonusSpots.forEach(b => { const p = P[b.k], nb = P[b.k + 1] && P[b.k + 1].r === p.r ? P[b.k + 1] : null, dx = nb ? (nb.x - p.x) / 2 : (p.x > 50 ? -100 / per / 2 : 100 / per / 2);
-    b.x = p.x + dx + b.q * 6; b.y = p.y - (land ? 50 : 56); const op = mapOpen(b.m);
-    html += `<div class="wbn ${op ? "open" : "lock"}${freshB.includes(b.m.id) ? " reveal" : ""}" style="left:${b.x}%;top:${b.y}px" data-id="${b.m.id}" data-friend="${b.m.friend}" role="button" tabindex="0" aria-label="${op ? b.m.name : "잠긴 보너스 맵"}"><div class="wbt">${op ? pxIcon(b.m.icon, 10) : "?"}</div><div class="wbl">${op ? "✦ " + b.m.name : "✦ ???"}</div></div>`; });
-  if (freshB.length){ localStorage.setItem(LS("freveal"), JSON.stringify(rv.concat(freshB))); setTimeout(() => { melody([784, 988, 1319, 1568], 0.09, "triangle", 0.03); toast("✦ 길 옆에 새 보너스 맵이 나타났어요! 그 친구를 부화시키면 열려요"); }, 600); }
+  const fresh = bonus.filter(b => !rv.includes(b.m.id)).map(b => b.m.id);
+  bonus.forEach((b, i) => { const p = P[b.k], up = (b.k + b.q) % 2 === 0; b.x = p.x + (up ? 46 : -40) + b.q * 30; b.y = up ? p.y - 118 + b.q * 6 : p.y + 108 + b.q * 6; const op = mapOpen(b.m);
+    html += `<div class="ibub ${op ? "open" : "lock"}${fresh.includes(b.m.id) ? " reveal" : ""}" style="left:${b.x}px;top:${b.y}px" data-id="${b.m.id}" data-friend="${b.m.friend}" data-k="${b.k}" role="button" tabindex="0" aria-label="${op ? b.m.name : "잠긴 보너스 맵"}"><div class="ibb">${op ? "✦" : "?"}</div><div class="ibl">${op ? b.m.name : "???"}</div></div>`; });
+  if (fresh.length){ localStorage.setItem(LS("freveal"), JSON.stringify(rv.concat(fresh))); setTimeout(() => { melody([784, 988, 1319, 1568], 0.09, "triangle", 0.03); toast("✦ 섬 옆에 새 비눗방울 맵이 떠올랐어요! 그 친구를 부화시키면 열려요"); }, 600); }
   html += `<canvas class="weg" width="64" height="64" aria-hidden="true"></canvas>`;
-  const box = $("#themes"); box.className = "themes wmap" + (land ? " wland" : ""); box.style.height = (58 + (rowsN - 1) * RH + 70) + "px"; box.innerHTML = html;
-  box.querySelectorAll(".wbn").forEach(el => { const go = () => { if (el.classList.contains("lock")){ blip(); toast(`🔒 ${LIFE.friendEgg(el.dataset.friend)}을 부화시키면 이 보너스 맵이 열려요`); return; } startMap(el.dataset.id); }; el.onclick = go; el.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }; });
-  box.querySelectorAll(".tw").forEach(el => el.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); el.click(); } });
-  requestAnimationFrame(() => {
-    const R = box.getBoundingClientRect(), sv = box.querySelector(".wpath"); if (!sv || !R.width) return;
-    sv.setAttribute("width", R.width); sv.setAttribute("height", R.height); sv.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
-    const c = el => { if (!el) return null; const r = el.getBoundingClientRect(); return [r.left - R.left + r.width / 2, r.top - R.top + r.height / 2]; };
-    const nodes = [...box.querySelectorAll(".tw .wt")].map(c); let dots = "";
-    const seg = (a, b, col, step) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.floor(d / step); for (let k = 1; k < n; k++){ const x = Math.round((a[0] + (b[0] - a[0]) * k / n) / 3) * 3, y = Math.round((a[1] + (b[1] - a[1]) * k / n) / 3) * 3; dots += `<rect x="${x - 2}" y="${y - 2}" width="5" height="5" fill="${col}"/>`; } };
-    for (let k = 0; k + 1 < nodes.length; k++){ const a = nodes[k], b = nodes[k + 1]; if (!a || !b) continue; const col = !TH[k].hard && thDone(TH[k]) ? "#ffd34d" : themeOpen(TH[k + 1]) ? "#7d6fb0" : "#3e3660";
-      seg(a, b, col, 13); }
-    box.querySelectorAll(".wbn").forEach(el => { const a = c(el.querySelector(".wbt")), p = c(el); if (!a) return; seg([a[0], a[1] + (land ? 50 : 56)], a, el.classList.contains("open") ? "#ff9ef0" : "#6b5f92", 9); });
-    sv.innerHTML = dots;
-    const eg = box.querySelector(".weg"), on = box.querySelector(".tw.on .wt"), hp = c(on);
-    if (eg && hp){ eg.style.left = hp[0] - 17 + "px"; eg.style.top = hp[1] - 64 + "px"; const g = eg.getContext("2d"); g.imageSmoothingEnabled = false; LIFE.drawEgg(g, 64, 64, { room: true }); }
+  const box = $("#themes"), W2 = P[P.length - 1].x + 90;
+  box.className = "themes isl"; box.style.height = H0 + "px"; box.innerHTML = `<div class="iwrap" style="width:${W2}px;height:${H0}px">${html}</div>`;
+  const wrap = box.firstChild;
+  // 섬 아랫부분 (도트 바위 · 풀)
+  wrap.querySelectorAll(".isle").forEach((el, k) => { const g = el.querySelector(".ibase").getContext("2d"), lk = el.classList.contains("st-lock"), dn = el.classList.contains("st-done");
+    const C = lk ? ["#3a3450", "#2c2740", "#221e33", "#4a4466"] : ["#6ac070", "#8a5a3a", "#5e3c26", "#a8e890"], rnd = s => { s = Math.sin(s * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
+    for (let y = 0; y < 26; y++) for (let x = 0; x < 60; x++){
+      const top = y < 4, half = 30 - Math.max(0, (y - 3)) * (26 / 22) - (rnd(x * 3 + y) * 3 | 0) * (y > 6 ? 1 : 0);
+      if (Math.abs(x - 29.5) > (top ? 29 - (y === 0 ? 3 : 0) : half)) continue;
+      g.fillStyle = y === 0 ? C[3] : top ? C[0] : (x < 24 ? C[1] : C[2]); if (!top && rnd(x * 7 + y * 13) < 0.08) g.fillStyle = C[3] === "#4a4466" ? "#2a2440" : "#c8a070";
+      g.fillRect(x, y, 1, 1);
+    }
+    if (dn){ g.fillStyle = "#ffd34d"; for (let x = 4; x < 56; x += 6) g.fillRect(x, 0, 2, 1); }
   });
-  $("#themes").querySelectorAll(".tcard,.tw").forEach(el => el.onclick = () => { if (el.dataset.lock){ blip(); const lk = el.dataset.lock; if (lk === "hard") toast("🔒 모든 테마를 깨면 🌈 무지개 문이 열려요"); else { const pv = THEMES.find(t2 => t2.id === lk), [n, t] = thCount(pv), need = Math.ceil(t * OPEN_PCT - 1e-9); toast(`🔒 ${pv.icon} ${pv.name} 테마 에그를 ${need}개(${Math.round(OPEN_PCT * 100)}%) 찾으면 열려요 · 지금 ${n}개`); } return; } selTheme = el.dataset.th; const th0 = THEMES.find(x => x.id === selTheme); if (th0 && th0.hard && th0.maps.length === 1){ startMap(th0.maps[0]); return; } blip(); showScr("map"); });
+  wrap.querySelectorAll(".ibub").forEach(el => { const go = () => { if (el.classList.contains("lock")){ blip(); toast(`🔒 ${LIFE.friendEgg(el.dataset.friend)}을 부화시키면 이 비눗방울 맵이 열려요`); return; } startMap(el.dataset.id); }; el.onclick = go; el.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } }; });
+  wrap.querySelectorAll(".tw").forEach(el => el.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); el.click(); } });
+  requestAnimationFrame(() => {
+    // 밤하늘 별
+    const sky = wrap.querySelector(".isky"); sky.width = W2; sky.height = H0; const sg = sky.getContext("2d");
+    for (let i = 0; i < W2 * H0 / 900; i++){ const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * W2, y = (Math.sin(i * 78.233) * 12345.678 % 1 + 1) % 1 * H0; sg.fillStyle = ["#fff6d0", "#c9b8ff", "#ffffff", "#ffd0e8"][i % 4]; sg.globalAlpha = 0.35 + (i % 5) * 0.12; sg.fillRect(Math.round(x / 2) * 2, Math.round(y / 2) * 2, i % 11 ? 2 : 4, i % 11 ? 2 : 4); }
+    sg.globalAlpha = 1;
+    // 별 점선 길
+    const sv = wrap.querySelector(".wpath"); sv.setAttribute("width", W2); sv.setAttribute("height", H0); sv.setAttribute("viewBox", `0 0 ${W2} ${H0}`);
+    let dots = ""; const seg = (a, b, col, step, big) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.floor(d / step)); for (let k = 1; k < n; k++){ const x = Math.round((a[0] + (b[0] - a[0]) * k / n) / 2) * 2, y = Math.round((a[1] + (b[1] - a[1]) * k / n + Math.sin(k / n * Math.PI) * -10) / 2) * 2, s = big && k % 4 === 0 ? 4 : 2; dots += `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" fill="${col}"/>`; } };
+    for (let k = 0; k + 1 < P.length; k++){ const col = !TH[k].hard && thDone(TH[k]) ? "#ffd34d" : themeOpen(TH[k + 1]) ? "#9a8ad0" : "#3e3660"; seg([P[k].x + 30, P[k].y + 4], [P[k + 1].x - 30, P[k + 1].y + 4], col, 9, 1); }
+    bonus.forEach(b => seg([P[b.k].x + (b.y < P[b.k].y ? 24 : -20), P[b.k].y + (b.y < P[b.k].y ? -6 : 92)], [b.x, b.y + (b.y < P[b.k].y ? 38 : -2)], mapOpen(b.m) ? "#ff9ef0" : "#6b5f92", 7));
+    sv.innerHTML = dots;
+    // 지금 있는 섬에 알
+    const eg = wrap.querySelector(".weg"), on = wrap.querySelector(".isle.on");
+    if (eg && on){ eg.style.left = on.offsetLeft - 56 + "px"; eg.style.top = on.offsetTop + 12 + "px"; const g = eg.getContext("2d"); g.imageSmoothingEnabled = false; LIFE.drawEgg(g, 64, 64, { room: true });
+      box.scrollLeft = Math.max(0, on.offsetLeft - box.clientWidth / 2); }
+  });
+  wrap.querySelectorAll(".tw").forEach(el => el.onclick = () => { if (el.dataset.lock){ blip(); const lk = el.dataset.lock; if (lk === "hard") toast("🔒 모든 테마를 깨면 무지개 문이 열려요"); else { const pv = THEMES.find(t2 => t2.id === lk), [n, t] = thCount(pv), need = Math.ceil(t * OPEN_PCT - 1e-9); toast(`🔒 ${pv.name} 테마 에그를 ${need}개(${Math.round(OPEN_PCT * 100)}%) 찾으면 열려요 · 지금 ${n}개`); } return; } selTheme = el.dataset.th; const th0 = THEMES.find(x => x.id === selTheme); if (th0 && th0.hard && th0.maps.length === 1){ startMap(th0.maps[0]); return; } blip(); showScr("map"); });
 }
+// 섬 위 아스키 풍경 (테마마다 작은 그림 하나)
+const ISL_C = (c, t) => `<b style="color:${c}">${t.replace(/</g, "&lt;")}</b>`;
+const ISL_ART = {
+  village: ISL_C("#fff8f0", " (\\_/)  ") + "\n" + ISL_C("#fff8f0", " (o.o)") + ISL_C("#ff9a2e", " V") + "\n" + ISL_C("#fff8f0", '(")(")') + ISL_C("#6ad070", " |"),
+  spring: ISL_C("#ff9ec8", "  @ * @ ") + "\n" + ISL_C("#ff9ec8", " *@*") + ISL_C("#ffe070", "*@*") + "\n" + ISL_C("#6ad070", "  \\|/ \\|/"),
+  summer: ISL_C("#fff3c0", "    ( ) ") + "\n" + ISL_C("#8ad0ff", " ~ ~~ ~ ") + "\n" + ISL_C("#5aa0e0", "~~ ~ ~~ "),
+  autumn: ISL_C("#ff7a34", "  .@@@. ") + "\n" + ISL_C("#ffa040", " @@@@@@@") + "\n" + ISL_C("#8a5a34", "    ||  "),
+  winter: ISL_C("#ffffff", "   _==_ ") + "\n" + ISL_C("#ffffff", "  (o o) ") + "\n" + ISL_C("#ffffff", " ( : : )"),
+  xmas: ISL_C("#ffd34d", "    *   ") + "\n" + ISL_C("#5ac070", "   /o\\  ") + "\n" + ISL_C("#5ac070", "  /o\\o\\ ") + "\n" + ISL_C("#a06a3a", "    ||  "),
+  outing: ISL_C("#ff6a8a", "  /^^^\\ ") + "\n" + ISL_C("#e8d0b0", "  |[]|| ") + "\n" + ISL_C("#e8d0b0", "  |_||_|"),
+  home: ISL_C("#ff7a5a", "   /\\   ") + "\n" + ISL_C("#ff7a5a", "  /  \\  ") + "\n" + ISL_C("#e8c090", "  |[]|  "),
+  town: ISL_C("#7fd0ff", " _______") + "\n" + ISL_C("#ffd34d", " |SHOP|") + "\n" + ISL_C("#e8d0b0", " |_[]_|"),
+  school: ISL_C("#ffd34d", "   [#]  ") + "\n" + ISL_C("#e8d0b0", " |[][]| ") + "\n" + ISL_C("#e8d0b0", " |_[]_| "),
+  game: ISL_C("#c99bff", "  .---. ") + "\n" + ISL_C("#7dff9a", "  |>_ | ") + "\n" + ISL_C("#c99bff", "  '-o-' "),
+  city: ISL_C("#8a9ad8", " |#| |#|") + "\n" + ISL_C("#ffd27a", " |#|#|#|") + "\n" + ISL_C("#8a9ad8", " |#|#|#|"),
+  horror: ISL_C("#ffd27a", "  [____]") + "\n" + ISL_C("#c8c8d8", "  |o  o|") + "\n" + ISL_C("#8a8aa8", "   oo o "),
+  hard: ISL_C("#ff7a7a", "  .===. ") + "\n" + ISL_C("#ffd34d", " //   \\\\") + "\n" + ISL_C("#8ae08a", " ||   ||"),
+};
 function renderMaps(){
   const th = THEMES.find(x => x.id === selTheme) || themeOf(selected);
   $("#mapHead").textContent = `// theme.${th.id}`;
