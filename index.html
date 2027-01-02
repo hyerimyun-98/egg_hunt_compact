@@ -372,9 +372,26 @@
   #askOk:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a1f}
   #askOk .blinky{animation:blink 1.1s steps(1) infinite}
   #scrAsk.done .askIn,#scrAsk.done #askOk,#scrAsk.done .err{display:none}
+  .twk{position:absolute;width:2px;height:2px;pointer-events:none;z-index:0;opacity:.15;animation:twk 3s steps(6) infinite}
+  .twk.big{width:2px;height:2px;box-shadow:0 -2px 0 currentColor,0 2px 0 currentColor,-2px 0 0 currentColor,2px 0 0 currentColor;color:rgba(255,246,208,.8)}
+  @keyframes twk{0%,100%{opacity:.12}45%{opacity:1}55%{opacity:.9}}
+  .shoot{position:absolute;width:4px;height:2px;background:#fffbe8;pointer-events:none;z-index:1;box-shadow:4px -2px 0 rgba(255,251,232,.75),8px -4px 0 rgba(255,251,232,.5),12px -6px 0 rgba(201,184,255,.35),16px -8px 0 rgba(201,184,255,.18);animation:shoot 1.2s steps(14) forwards}
+  @keyframes shoot{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-150px,75px)}}
+  .thReveal{position:absolute;left:50%;transform:translate(-50%,0);z-index:20;pointer-events:none;text-align:center;padding:8px 22px 9px;background:rgba(14,10,34,.82);border:2px solid #6b5f92;box-shadow:0 0 0 2px #1a1430,0 6px 18px rgba(0,0,0,.5);animation:trIn .5s cubic-bezier(.2,.9,.3,1.3) both}
+  .thReveal.out{animation:trOut .5s ease-in both}
+  .thReveal .trS{font:10px var(--pixel);color:#ffd34d;letter-spacing:2px;text-shadow:0 0 8px rgba(255,211,77,.7)}
+  .thReveal .trN{font:20px var(--kr);color:#fff6e0;margin:6px 0 2px;text-shadow:0 2px 0 #3a2a5a,0 0 14px rgba(255,158,240,.6)}
+  .thReveal .trH{font:12px var(--kr);color:#c9b8ff}
+  @keyframes trIn{from{opacity:0;transform:translate(-50%,10px) scale(.6)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+  @keyframes trOut{to{opacity:0;transform:translate(-50%,-10px) scale(.9)}}
+  #scrTheme{position:relative}
+  .isle.revealing .iart{animation:trBob .6s ease-in-out 3}
+  @keyframes trBob{50%{transform:translateY(-5px)}}
+  .trSpark{position:absolute;left:50%;top:40%;width:3px;height:3px;pointer-events:none;animation:trSp 1.2s ease-out both}
+  @keyframes trSp{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
   .resumeHint{display:none;margin-top:12px;font:11px var(--kr);color:#8fb59b;opacity:.8;cursor:pointer}
-  #title.resumable .resumeHint{display:block}
-  #title.resumable{cursor:pointer}
+  #title.resumable .resumeHint{display:none}
+  #title.resumable{cursor:default}
   #title.resumable .tcard,#title.resumable .map,#title.resumable button{cursor:pointer}
   #title .box{width:100%;max-width:400px;text-align:center;max-height:100%;overflow:auto;padding:4px 2px}
   #title h1{margin:0;font:clamp(26px,8vw,40px)/1.25 var(--pixel);color:var(--gold);letter-spacing:.06em;
@@ -420,23 +437,36 @@
   .isky,.isl .wpath{position:absolute;left:0;top:0;pointer-events:none}
   .isle{position:absolute;transform:translate(-50%,0);width:120px;text-align:center;cursor:pointer;font-family:var(--kr);z-index:2}
   .isle .iart{font:11px/12px var(--mono);margin:0 auto -1px;height:50px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;white-space:pre;text-align:left;text-shadow:0 0 6px rgba(0,0,0,.6)}
-  .isle .ibase{width:120px;height:52px;image-rendering:pixelated;display:block;margin:0 auto;animation:ifloat 3.2s ease-in-out infinite}
-  .isle:nth-child(2n) .ibase{animation-delay:-1.6s}
-  @keyframes ifloat{50%{transform:translateY(-4px)}}
+  .isle .ibase{width:120px;height:52px;image-rendering:pixelated;display:block;margin:0 auto}
+  .isle .iart,.isle .ibase,.isle .iname,.isle .isub{animation:ifloat var(--fs,5.6s) ease-in-out var(--fd,0s) infinite}
+  .isle.st-door.st-open .iart{animation:irb 2s linear infinite,ifloat var(--fs,5.6s) ease-in-out var(--fd,0s) infinite}
+  @keyframes ifloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   .isle .iname{font-size:12px;color:#eae4ff;margin-top:6px;white-space:nowrap} .isle .isub{font:10px var(--mono);color:#b9a6e8;margin-top:2px;white-space:nowrap}
   .isle .isub .wb{display:inline-flex;margin:0;padding:0;background:none} .iclr{font:8px var(--pixel);color:#2a1c00;background:#ffd34d;padding:2px 3px 1px;margin-left:4px}
   .isle .iart span{display:block;white-space:pre;text-align:left} .isle.st-lock .iart{filter:grayscale(1) brightness(.5)} .isle.st-lock .iname{color:#8a80b0}
-  .isle.st-door .iart{filter:grayscale(.5) brightness(.75)} .isle.st-door.st-open .iart{filter:none;animation:irb 2s linear infinite}
+  .isle.st-door .iart{filter:grayscale(.5) brightness(.75)} .isle.st-door.st-open .iart{filter:none;animation:irb 2s linear infinite,ifloat var(--fs,5.6s) ease-in-out var(--fd,0s) infinite}
   @keyframes irb{to{filter:hue-rotate(360deg)}}
   .isle.st-done .iname{color:#ffe58a}
   .isle.on .iname{color:#fff;text-shadow:0 0 8px #ffd34d}
   .isle:hover,.isle:focus-visible{outline:none} .isle:hover .ibase,.isle:focus-visible .ibase{filter:brightness(1.25)}
-  .ibub{position:absolute;transform:translate(-50%,0);width:76px;text-align:center;cursor:pointer;z-index:3;font-family:var(--kr)}
-  .ibb{width:30px;height:30px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font:12px var(--pixel);
-    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0 12%,rgba(255,158,240,.28) 13% 60%,rgba(255,158,240,.5) 61%);box-shadow:0 0 10px rgba(255,158,240,.45);color:#fff;animation:ibob 2.6s ease-in-out infinite}
-  .ibub.lock .ibb{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35) 0 12%,rgba(140,120,200,.18) 13% 60%,rgba(140,120,200,.35) 61%);box-shadow:none;color:#b9a6e8}
-  .ibl{font-size:10px;color:#ffc8f0;margin-top:3px;white-space:nowrap} .ibub.lock .ibl{color:#8a80b0}
-  @keyframes ibob{50%{transform:translateY(-5px)}}
+  .ibub{--bc:255,158,240;--bc2:255,255,255;position:absolute;transform:translate(-50%,0);width:76px;text-align:center;cursor:pointer;z-index:3;font-family:var(--kr)}
+  .ibb{position:relative;width:var(--bs,30px);height:var(--bs,30px);margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font:12px var(--pixel);
+    background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 10%,transparent 11%),radial-gradient(circle at 70% 74%,rgba(255,255,255,.45) 0 5%,transparent 6%),radial-gradient(circle,rgba(var(--bc),.16) 0 52%,rgba(var(--bc),.42) 64%,rgba(var(--bc2),.6) 72%,rgba(var(--bc),.5) 100%);
+    box-shadow:inset 0 0 0 1.5px rgba(var(--bc2),.55),0 0 10px rgba(var(--bc),.5);color:#fff;text-shadow:0 0 4px rgba(var(--bc),.9);animation:ibob var(--bd,2.6s) ease-in-out var(--bdl,0s) infinite}
+  .ibub .ibl{color:rgb(var(--lc,255,200,240))}
+  .ibub.sh-egg .ibb{height:calc(var(--bs,30px) * 1.14);border-radius:50% 50% 50% 50%/58% 58% 42% 42%}
+  .ibub.sh-jelly .ibb{animation:ibob var(--bd,2.6s) ease-in-out var(--bdl,0s) infinite,ibjel 3.2s ease-in-out infinite}
+  @keyframes ibjel{0%,100%{border-radius:50%}25%{border-radius:56% 44% 52% 48%/46% 54% 46% 54%}50%{border-radius:46% 54% 44% 56%/54% 46% 56% 44%}75%{border-radius:52% 48% 56% 44%/48% 52% 44% 56%}}
+  .ibub.sh-twin .ibb::after,.ibub.sh-cluster .ibb::after,.ibub.sh-cluster .ibb::before{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.85) 0 14%,transparent 15%),radial-gradient(circle,rgba(var(--bc),.18) 0 50%,rgba(var(--bc),.5) 66%,rgba(var(--bc2),.6) 78%,rgba(var(--bc),.45));box-shadow:0 0 6px rgba(var(--bc),.45);animation:ibob 2s ease-in-out -1s infinite}
+  .ibub.sh-twin .ibb::after{width:38%;height:38%;right:-30%;top:-14%}
+  .ibub.sh-cluster .ibb::after{width:26%;height:26%;right:-22%;top:8%}
+  .ibub.sh-cluster .ibb::before{width:20%;height:20%;left:-18%;bottom:-6%;animation-delay:-.4s}
+  .ibub.sh-rainbow .ibb{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.85) 0 10%,transparent 11%),conic-gradient(from 0deg,rgba(255,120,160,.55),rgba(255,210,110,.55),rgba(140,240,160,.55),rgba(120,200,255,.55),rgba(200,150,255,.55),rgba(255,120,160,.55));-webkit-mask:radial-gradient(circle,rgba(0,0,0,.45) 0 52%,#000 64%);mask:radial-gradient(circle,rgba(0,0,0,.45) 0 52%,#000 64%);animation:ibob var(--bd,2.6s) ease-in-out infinite,ibhue 6s linear infinite}
+  @keyframes ibhue{to{filter:hue-rotate(360deg)}}
+  .ibub.lock .ibb{filter:saturate(.35) brightness(.8);opacity:.85;color:#d8d0f0}
+  .ibub.lock.sh-rainbow .ibb{animation:ibob var(--bd,2.6s) ease-in-out infinite}
+  .ibl{font-size:10px;margin-top:3px;white-space:nowrap} .ibub.lock .ibl{color:#8a80b0}
+  @keyframes ibob{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-3px)}50%{transform:translate(0,-6px)}75%{transform:translate(-1.5px,-3px)}}
   .ibub.reveal .ibb{animation:ibrev 2.2s steps(8) both} @keyframes ibrev{0%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.3);box-shadow:0 0 24px 8px rgba(255,158,240,.7)}100%{transform:scale(1)}}
   .isle.st-door .iart{filter:none} .isle.st-door.st-lock .iart{filter:saturate(.6) brightness(.8)} .isle.st-door .iname{color:#ffb8ee}
   .isle.st-door .ibase{filter:drop-shadow(0 0 8px rgba(255,158,240,.45))}
@@ -1152,6 +1182,7 @@ function outNode(){
 function tone(f, at, dur, vol, type){
   if (!soundOn || !AC || window.CRED) return;
   const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + at;
+  g.gain.value = 0.0001;   // 시작 순간 한 샘플이 크게 튀는 "틱" 소리 방지
   o.type = type || "square"; o.frequency.value = f;
   g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + Math.max(0.02, dur));
   o.connect(g); g.connect(outNode()); o.start(AC.currentTime + at); o.stop(AC.currentTime + at + dur + 0.02);
@@ -3156,7 +3187,7 @@ const MUSIC = (() => {
   const api = {
     mf,
     note(m, time, dur, o = {}){
-      const osc = AC.createOscillator(), g = AC.createGain();
+      const osc = AC.createOscillator(), g = AC.createGain(); g.gain.value = 0.0001;
       osc.type = o.type || "triangle"; osc.frequency.value = o.freq || mf(m); if (o.detune) osc.detune.value = o.detune;
       const v = o.vol || 0.04, a = Math.max(0.01, o.a || 0.01), rel = Math.max(0.06, o.r || dur);
       g.gain.setValueAtTime(0.0001, time); g.gain.exponentialRampToValueAtTime(v, time + a); g.gain.exponentialRampToValueAtTime(0.0001, time + a + rel);
@@ -3168,11 +3199,11 @@ const MUSIC = (() => {
     noise(time, dur, o = {}){
       const s = AC.createBufferSource(); s.buffer = noise;
       const f = AC.createBiquadFilter(); f.type = o.ft || "highpass"; f.frequency.value = o.f || 6000; if (o.q) f.Q.value = o.q;
-      const g = AC.createGain(); g.gain.setValueAtTime(0.0001, time); g.gain.exponentialRampToValueAtTime(o.vol || 0.02, time + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, time + Math.max(0.01, dur));
+      const g = AC.createGain(); g.gain.value = 0.0001; g.gain.setValueAtTime(0.0001, time); g.gain.exponentialRampToValueAtTime(o.vol || 0.02, time + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, time + Math.max(0.01, dur));
       s.connect(f); f.connect(g); g.connect(bus); s.start(time, Math.random() * 1.5); s.stop(time + dur + 0.05);
     },
     kick(time, vol = 0.1, f0 = 120){
-      const o = AC.createOscillator(), g = AC.createGain();
+      const o = AC.createOscillator(), g = AC.createGain(); g.gain.value = 0.0001;
       o.frequency.setValueAtTime(f0, time); o.frequency.exponentialRampToValueAtTime(40, time + 0.15);
       g.gain.setValueAtTime(0.0001, time); g.gain.exponentialRampToValueAtTime(vol, time + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, time + 0.3);
       o.connect(g); g.connect(bus); o.start(time); o.stop(time + 0.35);
@@ -17006,6 +17037,23 @@ function pxIcon(e, n){
     return PXI[key] = `<img class="pxi" src="${big.toDataURL()}" alt="${e}">`;
   } catch (_){ return PXI[key] = e; }
 }
+/* 비눗방울 맵마다 색 · 모양 · 무늬가 달라요 (bc 안쪽 색, bc2 무지갯빛 테두리, lc 이름 색) */
+const BUBSTY = {
+  bunnyhill:  { bc: "130,220,150", bc2: "255,224,120", lc: "190,245,190", sh: "egg",     ic: "✿", bs: 30 },
+  chickpark:  { bc: "255,214,90",  bc2: "160,232,150", lc: "255,232,150", sh: "twin",    ic: "❀", bs: 28 },
+  mermaid:    { bc: "110,175,255", bc2: "210,150,255", lc: "170,210,255", sh: "jelly",   ic: "☾", bs: 32 },
+  acornwood:  { bc: "255,150,80",  bc2: "255,222,140", lc: "255,200,150", sh: "cluster", ic: "♣", bs: 27 },
+  foxforest:  { bc: "255,186,96",  bc2: "150,205,255", lc: "255,215,160", sh: "egg",     ic: "☂", bs: 29 },
+  glacier:    { bc: "165,232,255", bc2: "255,255,255", lc: "200,240,255", sh: "cluster", ic: "❄", bs: 31 },
+  cloudfarm:  { bc: "255,170,220", bc2: "150,220,255", lc: "255,215,240", sh: "rainbow", ic: "☁", bs: 36 },
+  kidstage:   { bc: "185,150,255", bc2: "255,232,140", lc: "215,195,255", sh: "twin",    ic: "★", bs: 30 },
+  dogpark:    { bc: "175,238,120", bc2: "255,242,150", lc: "210,245,170", sh: "jelly",   ic: "✧", bs: 28 },
+  dragonvale: { bc: "255,110,130", bc2: "255,212,80",  lc: "255,170,180", sh: "egg",     ic: "◆", bs: 31 },
+  catalley:   { bc: "255,218,120", bc2: "120,160,255", lc: "255,230,170", sh: "cluster", ic: "✎", bs: 29 },
+  bitworld:   { bc: "255,100,228", bc2: "90,230,255",  lc: "255,170,240", sh: "jelly",   ic: "♪", bs: 30 },
+  ghosttown:  { bc: "140,238,220", bc2: "185,165,255", lc: "180,245,230", sh: "twin",    ic: "☆", bs: 29 },
+};
+const bubAttr = (id, i) => { const b = BUBSTY[id]; if (!b) return { cls: "", st: "", ic: "✦" }; return { cls: " sh-" + b.sh, st: `;--bc:${b.bc};--bc2:${b.bc2};--lc:${b.lc};--bs:${b.bs}px;--bd:${(2.2 + (i % 4) * 0.35).toFixed(2)}s;--bdl:${(-(i * 0.53) % 2.4).toFixed(2)}s`, ic: b.ic }; };
 function renderThemes(){
   $("#hello").textContent = `HELLO, ${NAME}!` + (localStorage.getItem(LS("trueend")) ? "  ★ 원조 에그 헌터" : "");
   // ── 밤하늘 섬 지도: 테마 섬들이 별 점선으로 이어지고, 친구 알로 생기는 보너스 맵은 섬 위아래의 분홍 비눗방울 ──
@@ -17021,7 +17069,7 @@ function renderThemes(){
     if (x.hard && !hardOpen()){ const dn = TH.filter(t2 => !t2.hard && thDone(t2)).length, all = TH.filter(t2 => !t2.hard).length; st = "lock door"; lock = "hard"; sub = `테마 ${dn}/${all}`; }
     else if (!x.hard && !themeOpen(x)){ const pv = TH[k - 1]; st = "lock"; lock = pv.id; sub = `${pv.name} ${Math.floor(thPct(pv) * 100)}% / ${Math.round(OPEN_PCT * 100)}%`; }
     else { const done = !x.hard && thDone(x); st = x.hard ? "door open" : done ? "done" : n ? "go" : "new"; sub = x.hard ? "" : bars(n, tot) + (done ? `<span class="iclr">CLEAR</span>` : ""); }
-    html += `<div class="isle tw st-${st.split(" ").join(" st-")}${x.id === cur ? " on" : ""}" style="${pos}" data-th="${x.id}"${lock ? ` data-lock="${lock}"` : ""} role="button" tabindex="0" aria-label="${x.name}${lock ? ", 잠김" : ""}">
+    html += `<div class="isle tw st-${st.split(" ").join(" st-")}${x.id === cur ? " on" : ""}" style="${pos};--fd:${(-(k * 1.37) % 5.6).toFixed(2)}s;--fs:${(5.2 + (k % 3) * 0.6).toFixed(1)}s" data-th="${x.id}"${lock ? ` data-lock="${lock}"` : ""} role="button" tabindex="0" aria-label="${x.name}${lock ? ", 잠김" : ""}">
       <pre class="iart"><span>${L}</span></pre><canvas class="ibase" width="60" height="26"></canvas><div class="iname">${x.name}</div><div class="isub">${sub}</div></div>`;
     x.maps.map(id => MAPBY[id]).filter(m => m.bonus && mapSeen(m)).forEach((m, q) => bonus.push({ m, k, q }));
   });
@@ -17030,10 +17078,10 @@ function renderThemes(){
   let popped = []; try { popped = JSON.parse(localStorage.getItem(LS("bpop")) || "[]"); } catch (_){}
   bonus.forEach((b, i) => { const p = P[b.k], up = (b.k + b.q) % 2 === 0; b.x = p.x + (up ? 46 : -40) + b.q * 30; b.y = up ? p.y - 118 + b.q * 6 : p.y + 108 + b.q * 6; const op = mapOpen(b.m), clr = op && FOUND[b.m.id].size >= b.m.eggs.length;
     if (clr && popped.includes(b.m.id)){ html += `<div class="ibub emb" style="left:${b.x}px;top:${b.y}px" data-id="${b.m.id}" role="button" tabindex="0" aria-label="${b.m.name}">${BUB_EMB(b.m)}</div>`; return; }
-    if (clr){ html += `<div class="ibub open clr" style="left:${b.x}px;top:${b.y}px" data-id="${b.m.id}" role="button" tabindex="0" aria-label="${b.m.name}, 클리어 — 눌러서 터뜨리기"><div class="ibb">★</div><div class="ibl">${b.m.name}</div></div>`; return; }
-    html += `<div class="ibub ${op ? "open" : "lock"}${fresh.includes(b.m.id) ? " reveal" : ""}" style="left:${b.x}px;top:${b.y}px" data-id="${b.m.id}" data-friend="${b.m.friend}" data-k="${b.k}" role="button" tabindex="0" aria-label="${op ? b.m.name : "잠긴 보너스 맵"}"><div class="ibb">${op ? "✦" : "?"}</div><div class="ibl">${op ? b.m.name : "???"}</div></div>`; });
+    if (clr){ const ba = bubAttr(b.m.id, i); html += `<div class="ibub open clr${ba.cls}" style="left:${b.x}px;top:${b.y}px${ba.st}" data-id="${b.m.id}" role="button" tabindex="0" aria-label="${b.m.name}, 클리어 — 눌러서 터뜨리기"><div class="ibb">★</div><div class="ibl">${b.m.name}</div></div>`; return; }
+    const ba = bubAttr(b.m.id, i);
+    html += `<div class="ibub ${op ? "open" : "lock"}${ba.cls}${fresh.includes(b.m.id) ? " reveal" : ""}" style="left:${b.x}px;top:${b.y}px${ba.st}" data-id="${b.m.id}" data-friend="${b.m.friend}" data-k="${b.k}" role="button" tabindex="0" aria-label="${op ? b.m.name : "잠긴 보너스 맵"}"><div class="ibb">${op ? ba.ic : "?"}</div><div class="ibl">${op ? b.m.name : "???"}</div></div>`; });
   if (fresh.length){ localStorage.setItem(LS("freveal"), JSON.stringify(rv.concat(fresh))); setTimeout(() => { melody([784, 988, 1319, 1568], 0.09, "triangle", 0.03); toast("✦ 섬 옆에 새 비눗방울 맵이 떠올랐어요! 그 친구를 부화시키면 열려요"); }, 600); }
-  html += `<canvas class="weg" width="64" height="64" aria-hidden="true"></canvas>`;
   const box = $("#themes"), W2 = P[P.length - 1].x + 90;
   box.className = "themes isl"; box.style.height = H0 + "px"; box.innerHTML = `<div class="isz" style="width:${W2}px;height:${H0}px"><div class="iwrap" style="width:${W2}px;height:${H0}px">${html}</div></div>`;
   const wrap = box.firstChild.firstChild;
@@ -17055,6 +17103,7 @@ function renderThemes(){
     const sky = wrap.querySelector(".isky"); sky.width = W2; sky.height = H0; const sg = sky.getContext("2d");
     for (let i = 0; i < W2 * H0 / 900; i++){ const x = (Math.sin(i * 12.9898) * 43758.5453 % 1 + 1) % 1 * W2, y = (Math.sin(i * 78.233) * 12345.678 % 1 + 1) % 1 * H0; sg.fillStyle = ["#fff6d0", "#c9b8ff", "#ffffff", "#ffd0e8"][i % 4]; sg.globalAlpha = 0.35 + (i % 5) * 0.12; sg.fillRect(Math.round(x / 2) * 2, Math.round(y / 2) * 2, i % 11 ? 2 : 4, i % 11 ? 2 : 4); }
     sg.globalAlpha = 1;
+    { let tw = ""; for (let i = 0; i < Math.round(W2 / 45); i++){ const x = ((Math.sin(i * 91.7) * 43758.5453) % 1 + 1) % 1 * W2, y = ((Math.sin(i * 17.3) * 24634.6345) % 1 + 1) % 1 * (H0 * 0.92), big = i % 5 === 0; tw += `<i class="twk${big ? " big" : ""}" style="left:${Math.round(x / 2) * 2}px;top:${Math.round(y / 2) * 2}px;animation-duration:${(2.4 + (i % 7) * 0.45).toFixed(2)}s;animation-delay:${(-(i * 0.77) % 5).toFixed(2)}s;background:${["#fff6d0", "#ffffff", "#c9b8ff", "#ffd0e8"][i % 4]}"></i>`; } sky.insertAdjacentHTML("afterend", tw); }
     // 별 점선 길
     const sv = wrap.querySelector(".wpath"); sv.setAttribute("width", W2); sv.setAttribute("height", H0); sv.setAttribute("viewBox", `0 0 ${W2} ${H0}`);
     let dots = ""; const seg = (a, b, col, step, big) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.floor(d / step)); for (let k = 1; k < n; k++){ const x = Math.round((a[0] + (b[0] - a[0]) * k / n) / 2) * 2, y = Math.round((a[1] + (b[1] - a[1]) * k / n + Math.sin(k / n * Math.PI) * -10) / 2) * 2, s = big && k % 4 === 0 ? 4 : 2; dots += `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" fill="${col}"/>`; } };
@@ -17062,14 +17111,44 @@ function renderThemes(){
     bonus.forEach(b => seg([P[b.k].x + (b.y < P[b.k].y ? 24 : -20), P[b.k].y + (b.y < P[b.k].y ? -6 : 92)], [b.x, b.y + (b.y < P[b.k].y ? 38 : -2)], mapOpen(b.m) ? "#ff9ef0" : "#6b5f92", 7));
     sv.innerHTML = dots;
     // 지금 있는 섬에 알
-    const eg = wrap.querySelector(".weg"), on = wrap.querySelector(".isle.on");
-    if (eg && on){ eg.style.left = on.offsetLeft - 56 + "px"; eg.style.top = on.offsetTop + 12 + "px"; const g = eg.getContext("2d"); g.imageSmoothingEnabled = false; LIFE.drawEgg(g, 64, 64, { room: true });
-      box.scrollLeft = Math.max(0, on.offsetLeft * (box._k || 1) - box.clientWidth / 2); }
+    const on = wrap.querySelector(".isle.on");
+    if (on) box.scrollLeft = Math.max(0, on.offsetLeft * (box._k || 1) - box.clientWidth / 2);
     fitIsles();
+    themeReveal(box, wrap);
   });
   wrap.querySelectorAll(".tw").forEach(el => el.onclick = () => { if (el.dataset.lock){ blip(); const lk = el.dataset.lock; if (lk === "hard") toast("🔒 모든 테마를 깨면 무지개 문이 열려요"); else { const pv = THEMES.find(t2 => t2.id === lk), [n, t] = thCount(pv), need = Math.ceil(t * OPEN_PCT - 1e-9); toast(`🔒 ${pv.name} 테마 에그를 ${need}개(${Math.round(OPEN_PCT * 100)}%) 찾으면 열려요 · 지금 ${n}개`); } return; } selTheme = el.dataset.th; const th0 = THEMES.find(x => x.id === selTheme); if (th0 && th0.hard && th0.maps.length === 1){ startMap(th0.maps[0]); return; } blip(); showScr("map"); });
 }
 // 섬 지도를 화면 높이에 맞춰 줄여요 (위아래로 넘치지 않게)
+
+/* 새 테마가 열리면: 그 섬으로 카메라가 쭉 다가가 클로즈업 → 반짝 → 다시 멀어져요 */
+function themeReveal(box, wrap){
+  if (themeReveal.busy) return;
+  const isOpen = th => th.hard ? hardOpen() : themeOpen(th);
+  let seen = null; try { seen = JSON.parse(localStorage.getItem(LS("thSeen"))); } catch (_){}
+  const openIds = THEMES.filter(isOpen).map(x => x.id);
+  if (!Array.isArray(seen)){ localStorage.setItem(LS("thSeen"), JSON.stringify(openIds)); return; }   // 처음엔 지금 열린 걸 기억만
+  const th = THEMES.find(x => isOpen(x) && !seen.includes(x.id)); if (!th) return;
+  localStorage.setItem(LS("thSeen"), JSON.stringify(seen.concat(th.id)));
+  const el = wrap.querySelector(`.isle[data-th="${th.id}"]`), sz = box.querySelector(".isz"); if (!el || !sz) return;
+  themeReveal.busy = true;
+  const k = box._k || 1; box.scrollLeft = Math.max(0, (el.offsetLeft + 30) * k - box.clientWidth / 2);
+  requestAnimationFrame(() => {
+    const zr = sz.getBoundingClientRect(), er = el.getBoundingClientRect();
+    // 휴대폰을 세로로 들어 화면을 돌려 그릴 땐 좌표도 돌려서 계산해요
+    const cx = ROT ? er.top + er.height / 2 - zr.top : er.left + er.width / 2 - zr.left, cy = ROT ? zr.right - (er.left + er.width * 0.85) : er.top + er.height * 0.15 - zr.top, eh = ROT ? er.width : er.height;
+    const Z = Math.min(2.6, Math.max(1.8, box.clientHeight / eh * 0.7));
+    sz.style.transformOrigin = `${cx}px ${cy}px`; sz.style.transition = "transform 1.1s cubic-bezier(.2,.7,.2,1)";
+    el.classList.add("revealing");
+    const ban = document.createElement("div"); ban.className = "thReveal"; ban.innerHTML = `<div class="trS">✦ NEW THEME ✦</div><div class="trN">${th.name}</div><div class="trH">새 테마가 열렸어요!</div>`;
+    let done = false; const end = () => { if (done) return; done = true; sz.style.transition = "transform .8s cubic-bezier(.4,0,.2,1)"; sz.style.transform = ""; ban.classList.add("out"); el.classList.remove("revealing");
+      setTimeout(() => { ban.remove(); sz.style.transition = ""; sz.style.transformOrigin = ""; themeReveal.busy = false; }, 850); };
+    setTimeout(() => { sz.style.transform = `scale(${Z})`; }, 250);
+    setTimeout(() => { if (done) return; $("#scrTheme").appendChild(ban); ban.style.top = (box.offsetTop + box.offsetHeight - ban.offsetHeight - 12) + "px"; melody([523, 659, 784, 1047, 1319, 1568], 0.08, "triangle", 0.035);
+      for (let i = 0; i < 14; i++){ const sp = document.createElement("i"); sp.className = "trSpark"; const a = i / 14 * Math.PI * 2; sp.style.setProperty("--dx", Math.cos(a) * (40 + (i % 3) * 14) + "px"); sp.style.setProperty("--dy", Math.sin(a) * (30 + (i % 3) * 10) - 10 + "px"); sp.style.animationDelay = (i % 4) * 0.06 + "s"; sp.style.background = ["#ffd34d", "#ff9ef0", "#9fe0ff", "#fff6d0"][i % 4]; el.appendChild(sp); setTimeout(() => sp.remove(), 1600); } }, 1200);
+    setTimeout(end, 3600);
+    const skip = () => { box.removeEventListener("pointerdown", skip); end(); }; setTimeout(() => box.addEventListener("pointerdown", skip), 400);
+  });
+}
 function fitIsles(){
   const box = $("#themes"); if (!box || !box.classList.contains("isl")) return; const sz = box.querySelector(".isz"), wrap = box.querySelector(".iwrap"); if (!sz || !wrap) return;
   const H0 = parseFloat(wrap.style.height) || 340, W0 = parseFloat(wrap.style.width) || 1000, top = box.getBoundingClientRect().top; if (!box.offsetParent) return;
@@ -17126,6 +17205,45 @@ const ISL_ART = {
   horror: ISL_C("#ffd27a", "  [____]") + "\n" + ISL_C("#c8c8d8", "  |o  o|") + "\n" + ISL_C("#8a8aa8", "   oo o "),
   hard: ISL_C("#ff7a7a", "  .===. ") + "\n" + ISL_C("#ffd34d", " //   \\\\") + "\n" + ISL_C("#8ae08a", " ||   ||"),
 };
+
+/* 섬 위 그림이 가끔 살짝 움직여요: [그림, 보여줄 시간(ms)] 순서 — 끝나면 원래 그림으로 */
+const ISL_ANI = (() => { const C = ISL_C, J = (...l) => l.join("\n");
+  return {
+    village: [[J(C("#fff8f0", " (\\_/)  "), C("#fff8f0", " (-.-)") + C("#ff9a2e", " V"), C("#fff8f0", '(")(")') + C("#6ad070", " |")), 160], [null, 200], [J(C("#fff8f0", " (\\_/)  "), C("#fff8f0", " (-.-)") + C("#ff9a2e", " V"), C("#fff8f0", '(")(")') + C("#6ad070", " |")), 160]],
+    spring: [[J(C("#ff9ec8", "  * @ * "), C("#ff9ec8", " @*@") + C("#ffe070", "@*@"), C("#6ad070", "  /|\\ /|\\")), 500], [null, 400], [J(C("#ff9ec8", "  * @ * "), C("#ff9ec8", " @*@") + C("#ffe070", "@*@"), C("#6ad070", "  /|\\ /|\\")), 500]],
+    summer: [[J(C("#fff3c0", "    ( ) "), C("#5aa0e0", "~~ ~ ~~ "), C("#8ad0ff", " ~ ~~ ~ ")), 700], [null, 700], [J(C("#fff3c0", "    (*) "), C("#5aa0e0", "~~ ~ ~~ "), C("#8ad0ff", " ~ ~~ ~ ")), 700]],
+    autumn: [[J(C("#ff7a34", "  .@@@. "), C("#ffa040", " @@@@@@@"), C("#8a5a34", "    ||") + C("#ff7a34", "'")), 450], [J(C("#ff7a34", "  .@@@. "), C("#ffa040", " @@@@@@@"), C("#8a5a34", "    ||") + C("#ff7a34", " ,")), 450]],
+    winter: [[J(C("#ffffff", " * _==_ "), C("#ffffff", "  (o o) "), C("#ffffff", " ( : : )")), 450], [J(C("#ffffff", "   _==_*"), C("#ffffff", " *(o o) "), C("#ffffff", " ( : : )")), 450], [J(C("#ffffff", "   _==_ "), C("#ffffff", "  (- -) "), C("#ffffff", " ( : : )*")), 300]],
+    xmas: [[J(C("#fff6a0", "   \\*/  "), C("#5ac070", "   /") + C("#ff6a8a", "*") + C("#5ac070", "\\  "), C("#5ac070", "  /o\\") + C("#ffd34d", "*") + C("#5ac070", "\\ "), C("#a06a3a", "    ||  ")), 400], [null, 250], [J(C("#fff6a0", "   \\*/  "), C("#5ac070", "   /o\\  "), C("#5ac070", "  /") + C("#7fd0ff", "*") + C("#5ac070", "\\o\\ "), C("#a06a3a", "    ||  ")), 400]],
+    outing: [[J(C("#ff6a8a", "  /^^^\\ "), C("#e8d0b0", "  |") + C("#ffd34d", "##") + C("#e8d0b0", "|| "), C("#e8d0b0", "  |_||_|")), 900]],
+    home: [[J(C("#ff7a5a", "   /\\ ") + C("#c8c8d8", "o"), C("#ff7a5a", "  /  \\ ") + C("#c8c8d8", "."), C("#e8c090", "  |") + C("#ffd34d", "##") + C("#e8c090", "|  ")), 600], [J(C("#ff7a5a", "   /\\  ") + C("#c8c8d8", "o"), C("#ff7a5a", "  /  \\  "), C("#e8c090", "  |") + C("#ffd34d", "##") + C("#e8c090", "|  ")), 600]],
+    town: [[J(C("#7fd0ff", " _______"), C("#ffd34d", " |") + C("#ff9ec8", "SHOP") + C("#ffd34d", "|"), C("#e8d0b0", " |_[]_|")), 350], [null, 250], [J(C("#7fd0ff", " _______"), C("#ffd34d", " |") + C("#ff9ec8", "SHOP") + C("#ffd34d", "|"), C("#e8d0b0", " |_[]_|")), 350]],
+    school: [[J(C("#ffd34d", "  ([#]) "), C("#e8d0b0", " |[][]| "), C("#e8d0b0", " |_[]_| ")), 250], [J(C("#ffd34d", " ( [#] )"), C("#e8d0b0", " |[][]| "), C("#e8d0b0", " |_[]_| ")), 250], [J(C("#ffd34d", "  ([#]) "), C("#e8d0b0", " |[][]| "), C("#e8d0b0", " |_[]_| ")), 250]],
+    game: [[J(C("#c99bff", "  .---. "), C("#7dff9a", "  |>  | "), C("#c99bff", "  '-o-' ")), 350], [null, 350], [J(C("#c99bff", "  .---. "), C("#7dff9a", "  |>  | "), C("#c99bff", "  '-o-' ")), 350]],
+    city: [[J(C("#8a9ad8", " |#| | |"), C("#ffd27a", " |#|") + C("#8a9ad8", " ") + C("#ffd27a", "|#|"), C("#8a9ad8", " |#|#|#|")), 700], [J(C("#8a9ad8", " | | |#|"), C("#ffd27a", " |#|#| |"), C("#8a9ad8", " |#|#|#|")), 700]],
+    horror: [[J(C("#ffd27a", "  [____]"), C("#fff6a0", "  |O  O|"), C("#8a8aa8", "   oo o ")), 300], [J(C("#ffd27a", "  [____]"), C("#fff6a0", "  |O  O|"), C("#8a8aa8", "  oo o  ")), 300], [J(C("#ffd27a", "  [____]"), C("#c8c8d8", "  |o  o|"), C("#8a8aa8", " oo o   ")), 300]],
+  };
+})();
+const ISLIDLE = {};
+function islandTick(){
+  const box = document.getElementById("themes"); if (!box || !box.classList.contains("isl") || !box.offsetParent || document.hidden) return;
+  const now = performance.now();
+  box.querySelectorAll(".isle").forEach((el, k) => {
+    const id = el.dataset.th, seq = ISL_ANI[id]; if (!seq || el.classList.contains("st-lock") || el._anim) return;
+    if (!ISLIDLE[id]) ISLIDLE[id] = now + 1500 + ((k * 1237) % 5000);
+    if (now < ISLIDLE[id]) return;
+    ISLIDLE[id] = now + 4500 + Math.random() * 5500;
+    const sp = el.querySelector(".iart span"); if (!sp) return; const base = sp.innerHTML; el._anim = true;
+    let i = 0; const step = () => { if (i >= seq.length){ sp.innerHTML = base; el._anim = false; return; } const [art, ms] = seq[i++]; sp.innerHTML = art || base; setTimeout(step, ms); }; step();
+  });
+  // 별똥별: 15~22초에 한 번
+  if (!islandTick.next) islandTick.next = now + 6000;
+  if (now > islandTick.next){ islandTick.next = now + 15000 + Math.random() * 7000;
+    const wrap = box.querySelector(".iwrap"), k = box._k || 1; if (wrap){ const st = document.createElement("i"); st.className = "shoot";
+      const vx = box.scrollLeft / k, vw = box.clientWidth / k; st.style.left = (vx + vw * (0.25 + Math.random() * 0.6)) + "px"; st.style.top = (10 + Math.random() * 60) + "px";
+      wrap.appendChild(st); setTimeout(() => st.remove(), 1400); } }
+}
+setInterval(islandTick, 250);
 function renderMaps(){
   const th = THEMES.find(x => x.id === selTheme) || themeOf(selected);
   $("#mapHead").textContent = `// theme.${th.id}`;
@@ -17190,7 +17308,7 @@ function openTitle(toThemes, resumable){
 }
 // 맵창에서 바깥(빈 곳)을 누르면 하던 게임으로 돌아가요
 $("#title").addEventListener("click", e => {
-  if (!RESUMABLE) return;
+  return;   // 빈 곳을 눌러도 게임으로 돌아가지 않아요 (맵을 골라서 들어가요)
   const el = e.target;
   if (el.id === "title" || el.classList.contains("box") || el.classList.contains("themeGrid") || el.classList.contains("maps") || el.classList.contains("resumeHint")) closeTitle();
 });
